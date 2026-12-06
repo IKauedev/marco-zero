@@ -1,13 +1,13 @@
-import { EMPRESAS } from './dados.ts'
-import type { Empresa } from '../data/types.ts'
+import { COMPANIES } from './catalog.ts'
+import type { Company } from '../data/types.ts'
 
-export type Pergunta = {
-  texto: string
-  opcoes: string[]
-  correta: number
-  explicacao: string
-  fonte: string
-  empresa: string
+export type Question = {
+  text: string
+  options: string[]
+  correct: number
+  explanation: string
+  getSource: string
+  company: string
 }
 
 export function rng(seed: number) {
@@ -21,7 +21,7 @@ export function rng(seed: number) {
   }
 }
 
-function embaralhar<T>(arr: T[], r: () => number): T[] {
+function shuffle<T>(arr: T[], r: () => number): T[] {
   const a = [...arr]
   for (let i = a.length - 1; i > 0; i--) {
     const j = Math.floor(r() * (i + 1))
@@ -30,75 +30,75 @@ function embaralhar<T>(arr: T[], r: () => number): T[] {
   return a
 }
 
-function montar(certa: string, erradas: string[], r: () => number) {
-  const opcoes = embaralhar([certa, ...erradas.slice(0, 3)], r)
-  return { opcoes, correta: opcoes.indexOf(certa) }
+function buildOptions(correct: string, wrong: string[], r: () => number) {
+  const options = shuffle([correct, ...wrong.slice(0, 3)], r)
+  return { options: options, correct: options.indexOf(correct) }
 }
 
-const comFundadores = (e: Empresa) =>
-  !e.fundadores.includes('veja a fonte') && !e.fundadores.includes('Governo')
+const withFounders = (e: Company) =>
+  !e.founders.includes('veja a fonte') && !e.founders.includes('Governo')
 
-export function gerarPerguntas(seed: number, total = 8): Pergunta[] {
+export function generateQuestions(seed: number, total = 8): Question[] {
   const r = rng(seed)
-  const qs: Pergunta[] = []
+  const questions: Question[] = []
 
-  for (const e of embaralhar(EMPRESAS.filter(comFundadores), r).slice(0, 3)) {
-    const outras = embaralhar(
-      EMPRESAS.filter((x) => x.slug !== e.slug && comFundadores(x)),
+  for (const e of shuffle(COMPANIES.filter(withFounders), r).slice(0, 3)) {
+    const others = shuffle(
+      COMPANIES.filter((x) => x.slug !== e.slug && withFounders(x)),
       r,
-    ).map((x) => x.fundadores)
-    qs.push({
-      texto: `Quem fundou a ${e.nome}?`,
-      ...montar(e.fundadores, outras, r),
-      explicacao: `${e.nome} foi fundada em ${e.fundacao}.`,
-      fonte: e.fontes[0],
-      empresa: e.slug,
+    ).map((x) => x.founders)
+    questions.push({
+      text: `Quem fundou a ${e.name}?`,
+      ...buildOptions(e.founders, others, r),
+      explanation: `${e.name} foi fundada em ${e.founded}.`,
+      getSource: e.sources[0],
+      company: e.slug,
     })
   }
 
-  for (const e of embaralhar(EMPRESAS, r).slice(0, 3)) {
-    const anos = [
-      ...new Set(EMPRESAS.filter((x) => x.fundacao !== e.fundacao).map((x) => String(x.fundacao))),
+  for (const e of shuffle(COMPANIES, r).slice(0, 3)) {
+    const years = [
+      ...new Set(COMPANIES.filter((x) => x.founded !== e.founded).map((x) => String(x.founded))),
     ]
-    qs.push({
-      texto: `Em que ano a ${e.nome} foi fundada?`,
-      ...montar(String(e.fundacao), embaralhar(anos, r), r),
-      explicacao: `${e.nome}: ${e.fundadores}, em ${e.cidade}.`,
-      fonte: e.fontes[0],
-      empresa: e.slug,
+    questions.push({
+      text: `Em que ano a ${e.name} foi fundada?`,
+      ...buildOptions(String(e.founded), shuffle(years, r), r),
+      explanation: `${e.name}: ${e.founders}, em ${e.city}.`,
+      getSource: e.sources[0],
+      company: e.slug,
     })
   }
 
-  const garagens = EMPRESAS.filter((e) => e.origemLocal)
-  const g = embaralhar(garagens, r)[0]
-  const outros = embaralhar(
-    EMPRESAS.filter((e) => !e.origemLocal),
+  const garages = COMPANIES.filter((e) => e.originPlace)
+  const g = shuffle(garages, r)[0]
+  const rest = shuffle(
+    COMPANIES.filter((e) => !e.originPlace),
     r,
-  ).map((e) => e.nome)
-  qs.push({
-    texto: 'Qual destas empresas nasceu num lugar improvisado?',
-    ...montar(g.nome, outros, r),
-    explicacao: `${g.nome}: ${g.origemLocal}.`,
-    fonte: g.fontes[0],
-    empresa: g.slug,
+  ).map((e) => e.name)
+  questions.push({
+    text: 'Qual destas empresas nasceu num lugar improvisado?',
+    ...buildOptions(g.name, rest, r),
+    explanation: `${g.name}: ${g.originPlace}.`,
+    getSource: g.sources[0],
+    company: g.slug,
   })
 
-  const paises = [...new Set(EMPRESAS.map((e) => e.pais))]
-  const p = embaralhar(EMPRESAS, r)[0]
-  qs.push({
-    texto: `Em que país nasceu a ${p.nome}?`,
-    ...montar(
-      p.pais,
-      embaralhar(
-        paises.filter((x) => x !== p.pais),
+  const countries = [...new Set(COMPANIES.map((e) => e.country))]
+  const p = shuffle(COMPANIES, r)[0]
+  questions.push({
+    text: `Em que país nasceu a ${p.name}?`,
+    ...buildOptions(
+      p.country,
+      shuffle(
+        countries.filter((x) => x !== p.country),
         r,
       ),
       r,
     ),
-    explicacao: `${p.nome} nasceu em ${p.cidade}.`,
-    fonte: p.fontes[0],
-    empresa: p.slug,
+    explanation: `${p.name} nasceu em ${p.city}.`,
+    getSource: p.sources[0],
+    company: p.slug,
   })
 
-  return embaralhar(qs, r).slice(0, total)
+  return shuffle(questions, r).slice(0, total)
 }

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
-import { FONTES } from '@/data/fontes'
-import { EMPRESAS, fontesUsadas } from '@/lib/dados'
-import creditos from '@/data/logos-creditos.json'
+import { SOURCES } from '@/data/sources'
+import { COMPANIES, usedSources } from '@/lib/catalog'
+import credits from '@/data/logo-credits.json'
 
 export const metadata: Metadata = {
   title: 'Fontes e método',
@@ -9,8 +9,8 @@ export const metadata: Metadata = {
 }
 
 export default function Page() {
-  const ids = fontesUsadas().sort((a, b) =>
-    FONTES[a].titulo.localeCompare(FONTES[b].titulo, 'pt-BR'),
+  const ids = usedSources().sort((a, b) =>
+    SOURCES[a].title.localeCompare(SOURCES[b].title, 'pt-BR'),
   )
   return (
     <>
@@ -50,8 +50,8 @@ export default function Page() {
             <ol style={{ marginLeft: 20, fontSize: 14 }}>
               {ids.map((id) => (
                 <li key={id} style={{ marginBottom: 6 }}>
-                  <a href={FONTES[id].url} target="_blank" rel="noopener noreferrer">
-                    {FONTES[id].titulo}
+                  <a href={SOURCES[id].url} target="_blank" rel="noopener noreferrer">
+                    {SOURCES[id].title}
                   </a>
                 </li>
               ))}
@@ -69,23 +69,23 @@ export default function Page() {
             empresa. A maioria vem do Wikimedia Commons; o da Vale vem do site oficial da empresa.
           </p>
           <ul style={{ columns: '2 320px', fontSize: 14, listStylePosition: 'inside' }}>
-            {EMPRESAS.map((e) => {
+            {COMPANIES.map((e) => {
               const c = (
-                creditos as Record<string, { pagina: string; licenca: string; autor?: string }>
+                credits as Record<string, { page: string; license: string; author?: string }>
               )[e.slug]
               return c ? (
                 <li key={e.slug}>
-                  {e.nome}:{' '}
+                  {e.name}:{' '}
                   <a
-                    href={c.pagina}
+                    href={c.page}
                     target="_blank"
                     rel="noopener noreferrer"
                     style={{ textDecoration: 'underline' }}
                   >
                     arquivo de origem
                   </a>{' '}
-                  ({c.licenca}
-                  {c.autor ? `, ${c.autor}` : ''})
+                  ({c.license}
+                  {c.author ? `, ${c.author}` : ''})
                 </li>
               ) : null
             })}

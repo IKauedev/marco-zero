@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { MapaMundi } from '@/components/WorldMap'
-import { EMPRESAS } from '@/lib/dados'
-import { Fontes } from '@/components/SourceLinks'
+import { WorldMapPage } from '@/components/WorldMap'
+import { COMPANIES } from '@/lib/catalog'
+import { SourceList } from '@/components/SourceLinks'
 
 export const metadata: Metadata = {
   title: 'Mapa-múndi',
@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 }
 
 export default function Page() {
-  const chegadas = EMPRESAS.filter((e) => e.brasil).sort((a, b) => a.brasil!.ano - b.brasil!.ano)
+  const arrivals = COMPANIES.filter((e) => e.brazil).sort((a, b) => a.brazil!.year - b.brazil!.year)
   return (
     <>
       <div className="pagehead">
@@ -27,19 +27,19 @@ export default function Page() {
       </div>
       <section className="sec" style={{ paddingTop: 30 }}>
         <div className="wrap" style={{ display: 'grid', gap: 28 }}>
-          <MapaMundi />
+          <WorldMapPage />
           <div className="box">
             <h2 className="d">Chegada ao Brasil</h2>
             <ul className="tl">
-              {chegadas.map((e) => (
+              {arrivals.map((e) => (
                 <li key={e.slug}>
-                  <span className="yr">{e.brasil!.ano}</span>
+                  <span className="yr">{e.brazil!.year}</span>
                   <Link href={`/empresas/${e.slug}/`} style={{ fontWeight: 600 }}>
-                    {e.nome}
+                    {e.name}
                   </Link>
-                  <p>{e.brasil!.texto}</p>
+                  <p>{e.brazil!.text}</p>
                   <span className="src">
-                    Fonte: <Fontes ids={e.brasil!.fontes} />
+                    Fonte: <SourceList ids={e.brazil!.sources} />
                   </span>
                 </li>
               ))}
@@ -48,10 +48,10 @@ export default function Page() {
           <div className="box">
             <h2 className="d">Origem de cada empresa</h2>
             <p>
-              {EMPRESAS.map((e, i) => (
+              {COMPANIES.map((e, i) => (
                 <span key={e.slug}>
                   {i > 0 && ' · '}
-                  <Link href={`/empresas/${e.slug}/`}>{e.nome}</Link> ({e.cidade})
+                  <Link href={`/empresas/${e.slug}/`}>{e.name}</Link> ({e.city})
                 </span>
               ))}
             </p>

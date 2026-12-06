@@ -1,32 +1,32 @@
 import Link from 'next/link'
-import { EMPRESAS, anosAteBolsa, todosMarcos, fontesUsadas } from '@/lib/dados'
-import { PESSOAS } from '@/lib/dados'
-import { COLECOES } from '@/data/colecoes'
-import { CardEmpresa } from '@/components/Cards'
-import { BarrasH } from '@/components/Chart'
+import { COMPANIES, yearsToIpo, allMilestones, usedSources } from '@/lib/catalog'
+import { PEOPLE } from '@/lib/catalog'
+import { COLLECTIONS } from '@/data/collections'
+import { CompanyCard } from '@/components/Cards'
+import { HorizontalBars } from '@/components/Chart'
 import { CountUp } from '@/components/CountUp'
 import { DailyStory } from '@/components/DailyStory'
-import { LogoEmpresa, temLogo } from '@/components/CompanyLogo'
+import { CompanyLogo, hasLogo } from '@/components/CompanyLogo'
 
 export default function Home() {
-  const paises = new Set(EMPRESAS.map((e) => e.pais)).size
-  const ate = EMPRESAS.map((e) => ({ rotulo: e.nome, valor: anosAteBolsa(e) }))
-    .filter((x): x is { rotulo: string; valor: number } => x.valor !== null)
-    .sort((a, b) => a.valor - b.valor)
-  const nomes = EMPRESAS.map((e) => e.nome).join(' ✦ ') + ' ✦ '
+  const countries = new Set(COMPANIES.map((e) => e.country)).size
+  const until = COMPANIES.map((e) => ({ label: e.name, value: yearsToIpo(e) }))
+    .filter((x): x is { label: string; value: number } => x.value !== null)
+    .sort((a, b) => a.value - b.value)
+  const names = COMPANIES.map((e) => e.name).join(' ✦ ') + ' ✦ '
   return (
     <>
       <section className="hero">
         <div className="live">
           <i />
-          <strong>{EMPRESAS.length}</strong>
+          <strong>{COMPANIES.length}</strong>
           <span className="tag">histórias com fonte</span>
         </div>
         <h1 className="d">
           Todo <em>gigante</em> começou pequeno
         </h1>
         <p className="lead">
-          A história de {EMPRESAS.length} empresas e de quem as construiu: o começo, as crises e as
+          A história de {COMPANIES.length} empresas e de quem as construiu: o começo, as crises e as
           viradas, sempre com a fonte ao lado.
         </p>
         <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
@@ -39,7 +39,7 @@ export default function Home() {
         </div>
       </section>
       <div className="marquee" aria-hidden="true">
-        <div className="d">{nomes.repeat(4)}</div>
+        <div className="d">{names.repeat(4)}</div>
       </div>
 
       <section className="sec">
@@ -60,13 +60,13 @@ export default function Home() {
             </p>
           </div>
           <div className="grid">
-            {EMPRESAS.slice(0, 6).map((e, i) => (
-              <CardEmpresa key={e.slug} e={e} i={i} />
+            {COMPANIES.slice(0, 6).map((e, i) => (
+              <CompanyCard key={e.slug} e={e} i={i} />
             ))}
           </div>
           <p style={{ marginTop: 28 }}>
             <Link className="pill ghost" href="/empresas/">
-              Ver todas as {EMPRESAS.length} empresas →
+              Ver todas as {COMPANIES.length} empresas →
             </Link>
           </p>
         </div>
@@ -81,10 +81,10 @@ export default function Home() {
             <p>Histórias agrupadas por um traço em comum.</p>
           </div>
           <div className="grid">
-            {COLECOES.map((c) => (
+            {COLLECTIONS.map((c) => (
               <Link key={c.slug} href={`/colecoes/${c.slug}/`} className="col-card">
-                <h3 className="d">{c.nome}</h3>
-                <p>{c.descricao}</p>
+                <h3 className="d">{c.name}</h3>
+                <p>{c.description}</p>
               </Link>
             ))}
           </div>
@@ -101,23 +101,23 @@ export default function Home() {
           </div>
           <div className="stats">
             <div className="stat">
-              <CountUp to={EMPRESAS.length} />
+              <CountUp to={COMPANIES.length} />
               <span>empresas</span>
             </div>
             <div className="stat">
-              <CountUp to={todosMarcos().length} />
+              <CountUp to={allMilestones().length} />
               <span>marcos na linha do tempo</span>
             </div>
             <div className="stat">
-              <CountUp to={PESSOAS.length} />
+              <CountUp to={PEOPLE.length} />
               <span>perfis de fundadores e líderes</span>
             </div>
             <div className="stat">
-              <CountUp to={paises} />
+              <CountUp to={countries} />
               <span>países de origem</span>
             </div>
             <div className="stat">
-              <CountUp to={fontesUsadas().length} />
+              <CountUp to={usedSources().length} />
               <span>fontes citadas</span>
             </div>
           </div>
@@ -138,7 +138,7 @@ export default function Home() {
             </p>
           </div>
           <figure className="fig" style={{ margin: 0 }}>
-            <BarrasH itens={ate} unidade="anos" />
+            <HorizontalBars items={until} unit="anos" />
             <figcaption>
               Fonte: datas das páginas de cada empresa, com as fontes lá citadas.
             </figcaption>
@@ -176,9 +176,9 @@ export default function Home() {
           className="wrap"
           style={{ display: 'flex', gap: 14, flexWrap: 'wrap', alignItems: 'center' }}
         >
-          {EMPRESAS.filter((e) => temLogo(e.slug)).map((e) => (
-            <Link key={e.slug} href={`/empresas/${e.slug}/`} aria-label={e.nome}>
-              <LogoEmpresa e={e} />
+          {COMPANIES.filter((e) => hasLogo(e.slug)).map((e) => (
+            <Link key={e.slug} href={`/empresas/${e.slug}/`} aria-label={e.name}>
+              <CompanyLogo e={e} />
             </Link>
           ))}
         </div>

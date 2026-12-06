@@ -1,71 +1,71 @@
-export type Fonte = { titulo: string; url: string }
+export type Source = { title: string; url: string }
 
-export type TipoMarco = 'fundacao' | 'produto' | 'bolsa' | 'expansao' | 'virada' | 'crise'
+export type MilestoneType = 'founding' | 'product' | 'ipo' | 'expansion' | 'turning' | 'crisis'
 
-export const TIPOS: Record<TipoMarco, string> = {
-  fundacao: 'Fundação',
-  produto: 'Produto',
-  bolsa: 'Abertura de capital',
-  expansao: 'Expansão e compras',
-  virada: 'Virada',
-  crise: 'Crise',
+export const MILESTONE_LABELS: Record<MilestoneType, string> = {
+  founding: 'Fundação',
+  product: 'Produto',
+  ipo: 'Abertura de capital',
+  expansion: 'Expansão e compras',
+  turning: 'Virada',
+  crisis: 'Crise',
 }
 
-export type Video = { id: string; titulo: string; canal: string }
+export type Video = { id: string; title: string; channel: string }
 
-export type Marco = { ano: number; texto: string; tipo: TipoMarco; fontes: string[] }
+export type Milestone = { year: number; text: string; type: MilestoneType; sources: string[] }
 
-export type Serie = {
-  rotulo: string
-  unidade: string
-  nota?: string
-  dados: [number, number][]
-  fontes: string[]
-  verificado?: string
+export type Series = {
+  label: string
+  unit: string
+  note?: string
+  data: [number, number][]
+  sources: string[]
+  verified?: string
 }
 
-export type Empresa = {
+export type Company = {
   slug: string
-  nome: string
-  curto: string
-  setor: string
-  pais: string
-  cidade: string
-  coord: [number, number] // latitude, longitude da cidade de origem
-  fundacao: number
-  bolsa?: number
-  bolsaNota?: string
-  fundadores: string
-  lider: string // quem lidera ou liderou a empresa (texto exibido)
-  pessoa?: string // slug do perfil
-  origemLocal?: string
-  resumo: string
+  name: string
+  short: string
+  sector: string
+  country: string
+  city: string
+  coord: [number, number] // latitude, longitude of the home city
+  founded: number
+  ipo?: number
+  ipoNote?: string
+  founders: string
+  leader: string // who leads or led the company (display text)
+  person?: string // profile slug
+  originPlace?: string
+  summary: string
   intro: string
-  marcos: Marco[]
-  licoes: string[]
-  atencao?: { titulo: string; texto: string; fontes: string[] }[]
-  serie?: Serie
-  funcionarios?: { n: number; ano: number }
-  brasil?: { ano: number; texto: string; fontes: string[] }
-  colecoes: string[]
-  fontes: string[]
-  historia: string[]
+  milestones: Milestone[]
+  lessons: string[]
+  caution?: { title: string; text: string; sources: string[] }[]
+  series?: Series
+  employees?: { n: number; year: number }
+  brazil?: { year: number; text: string; sources: string[] }
+  collections: string[]
+  sources: string[]
+  story: string[]
   videos: Video[]
 }
 
-export type EmpresaBase = Omit<Empresa, 'historia' | 'videos'>
+export type CompanyBase = Omit<Company, 'story' | 'videos'>
 
-export type Pessoa = {
+export type Person = {
   slug: string
-  nome: string
-  empresa: string
-  papel: string
-  nasc?: string
-  contribuicao?: string
-  formacao?: string
-  comeco?: string
-  fracasso?: string
-  decisao?: string
-  frases?: { original: string; traducao: string; contexto: string; fonte: string }[]
-  fontes: string[]
+  name: string
+  company: string
+  role: string
+  born?: string
+  contribution?: string
+  education?: string
+  beginning?: string
+  firstFailure?: string
+  hardDecision?: string
+  quotes?: { original: string; translation: string; context: string; getSource: string }[]
+  sources: string[]
 }

@@ -4,14 +4,14 @@ import { useState } from 'react'
 import type { Video } from '@/data/types'
 
 export function VideoEmbed({ video }: { video: Video }) {
-  const [ativo, setAtivo] = useState(false)
+  const [active, setActive] = useState(false)
   return (
     <figure className="box" style={{ margin: 0 }}>
       <div style={{ position: 'relative', aspectRatio: '16 / 9', background: '#000' }}>
-        {ativo ? (
+        {active ? (
           <iframe
             src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1`}
-            title={video.titulo}
+            title={video.title}
             allow="autoplay; encrypted-media; picture-in-picture"
             allowFullScreen
             style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', border: 0 }}
@@ -19,8 +19,8 @@ export function VideoEmbed({ video }: { video: Video }) {
         ) : (
           <button
             type="button"
-            onClick={() => setAtivo(true)}
-            aria-label={`Reproduzir: ${video.titulo}`}
+            onClick={() => setActive(true)}
+            aria-label={`Reproduzir: ${video.title}`}
             style={{
               position: 'absolute',
               inset: 0,
@@ -52,10 +52,10 @@ export function VideoEmbed({ video }: { video: Video }) {
         )}
       </div>
       <figcaption style={{ marginTop: 10, fontSize: 14 }}>
-        <strong>{video.titulo}</strong>
+        <strong>{video.title}</strong>
         <br />
         <span style={{ opacity: 0.7 }}>
-          {video.canal} ·{' '}
+          {video.channel} ·{' '}
           <a
             href={`https://www.youtube.com/watch?v=${video.id}`}
             target="_blank"

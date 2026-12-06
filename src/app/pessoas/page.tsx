@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { PESSOAS } from '@/lib/dados'
-import { empresaPorSlug } from '@/lib/dados'
-import { LogoEmpresa } from '@/components/CompanyLogo'
+import { PEOPLE } from '@/lib/catalog'
+import { companyBySlug } from '@/lib/catalog'
+import { CompanyLogo } from '@/components/CompanyLogo'
 
 export const metadata: Metadata = {
   title: 'Pessoas',
@@ -24,8 +24,8 @@ export default function Page() {
       </div>
       <section className="sec" style={{ paddingTop: 30 }}>
         <div className="wrap grid">
-          {PESSOAS.map((p) => {
-            const e = empresaPorSlug(p.empresa)!
+          {PEOPLE.map((p) => {
+            const e = companyBySlug(p.company)!
             return (
               <Link
                 key={p.slug}
@@ -33,12 +33,12 @@ export default function Page() {
                 className="card"
                 style={{ minHeight: 260 }}
               >
-                <LogoEmpresa e={e} tamanho="sm" />
+                <CompanyLogo e={e} size="sm" />
                 <h3 className="d" style={{ fontSize: 34 }}>
-                  {p.nome}
+                  {p.name}
                 </h3>
-                <div className="who">{p.papel}</div>
-                <p>{p.nasc ? `Nasceu em ${p.nasc}.` : p.contribuicao}</p>
+                <div className="who">{p.role}</div>
+                <p>{p.born ? `Nasceu em ${p.born}.` : p.contribution}</p>
                 <div className="more">
                   <span>Ver perfil</span>
                   <span aria-hidden="true">→</span>

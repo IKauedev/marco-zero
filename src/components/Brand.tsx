@@ -1,6 +1,6 @@
 import Link from 'next/link'
 
-export function Marca({ size = 38 }: { size?: number }) {
+export function Brand({ size = 38 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 48 48" role="img" aria-label="Marco Zero">
       <rect width="48" height="48" rx="14" fill="#ffd60a" />
@@ -13,7 +13,7 @@ export function Marca({ size = 38 }: { size?: number }) {
 export function Logo() {
   return (
     <Link href="/" className="brand" aria-label="Marco Zero, página inicial">
-      <Marca />
+      <Brand />
       <span className="d">
         Marco <em>Zero</em>
       </span>

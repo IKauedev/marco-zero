@@ -1,18 +1,18 @@
 import Link from 'next/link'
-import type { Empresa } from '@/data/types'
-import { LogoEmpresa } from './CompanyLogo'
+import type { Company } from '@/data/types'
+import { CompanyLogo } from './CompanyLogo'
 
-export function CardEmpresa({ e, i }: { e: Empresa; i?: number }) {
+export function CompanyCard({ e, i }: { e: Company; i?: number }) {
   return (
     <Link href={`/empresas/${e.slug}/`} className="card">
-      <LogoEmpresa e={e} />
-      <h3 className="d">{e.nome}</h3>
-      <div className="who">{e.lider}</div>
-      <p>{e.resumo}</p>
+      <CompanyLogo e={e} />
+      <h3 className="d">{e.name}</h3>
+      <div className="who">{e.leader}</div>
+      <p>{e.summary}</p>
       <div className="meta">
-        <span>{e.setor}</span>
-        <span>{e.pais}</span>
-        <span>desde {e.fundacao}</span>
+        <span>{e.sector}</span>
+        <span>{e.country}</span>
+        <span>desde {e.founded}</span>
       </div>
       <div className="more">
         <span>Ler a história</span>

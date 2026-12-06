@@ -13,16 +13,21 @@ node scripts/check-links.mjs   # confere os links de fontes
 
 ## Estrutura
 
-- `src/data/`: texto, números e fontes (`fontes.ts` é o registro; todo id citado precisa existir).
+- `src/data/`: texto, números e fontes (`sources.ts` é o registro; todo id citado precisa existir).
 - `src/lib/`: busca, filtros, quiz e cálculos, com teste.
 - `src/components/`: interface (gráficos em SVG próprio, mapa com d3-geo no build).
 - Rotas: `/`, `/empresas`, `/empresas/[slug]`, `/pessoas`, `/pessoas/[slug]`, `/colecoes`, `/colecoes/[slug]`, `/linha-do-tempo`, `/comparador`, `/mapa`, `/quiz`, `/fontes`.
 
 ## Qualidade dos dados
 
-Os textos foram escritos a partir de fontes públicas (Wikipédia e páginas de relações com investidores). Os números dos gráficos e de funcionários foram digitados à mão e arredondados: **confira no relatório oficial antes de divulgar**. Os logos vêm do Wikimedia Commons (arquivos e licenças em `src/data/logos-creditos.json`; `node scripts/fetch-logos.mjs` baixa de novo) e, no caso da Vale, do site oficial da empresa. São marcas registradas dos donos.
+Os textos foram escritos a partir de fontes públicas (Wikipédia e páginas de relações com investidores). Os números dos gráficos e de funcionários foram digitados à mão e arredondados: **confira no relatório oficial antes de divulgar**. Os logos vêm do Wikimedia Commons (arquivos e licenças em `src/data/logo-credits.json`; `node scripts/fetch-logos.mjs` baixa de novo) e, no caso da Vale, do site oficial da empresa. São marcas registradas dos donos.
 
 ## Histórias, equipe e vídeos
 
 Cada empresa traz a história em texto (`src/data/extras.ts`), as pessoas que ajudaram a construí-la
-(`src/data/pessoas-equipe.ts`) e vídeos do YouTube checados pelo oEmbed, carregados só após o clique.
+(`src/data/people-team.ts`) e vídeos do YouTube checados pelo oEmbed, carregados só após o clique.
+
+## Convenções de código
+
+Todo o código (tipos, funções, variáveis, nomes de arquivos de `src/lib`, `src/data` e `scripts`) está em
+inglês. O conteúdo exibido no site e as URLs (`/empresas`, `/pessoas`…) continuam em português.

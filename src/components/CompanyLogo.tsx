@@ -1,31 +1,31 @@
-import creditos from '@/data/logos-creditos.json'
-import type { Empresa } from '@/data/types'
+import credits from '@/data/logo-credits.json'
+import type { Company } from '@/data/types'
 
-const COM_LOGO = new Set(Object.keys(creditos))
-export const temLogo = (slug: string) => COM_LOGO.has(slug)
+const WITH_LOGO = new Set(Object.keys(credits))
+export const hasLogo = (slug: string) => WITH_LOGO.has(slug)
 
-export function LogoEmpresa({
+export function CompanyLogo({
   e,
-  tamanho,
+  size: size,
 }: {
-  e: Pick<Empresa, 'slug' | 'curto' | 'nome'>
-  tamanho?: 'sm' | 'lg'
+  e: Pick<Company, 'slug' | 'short' | 'name'>
+  size?: 'sm' | 'lg'
 }) {
-  if (temLogo(e.slug)) {
+  if (hasLogo(e.slug)) {
     return (
-      <span className={`logo-tile ${tamanho ?? ''}`}>
+      <span className={`logo-tile ${size ?? ''}`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={`/logos/${e.slug}.${(creditos as Record<string, { ext?: string }>)[e.slug]?.ext ?? 'svg'}`}
-          alt={`Logo ${e.nome}`}
+          src={`/logos/${e.slug}.${(credits as Record<string, { ext?: string }>)[e.slug]?.ext ?? 'svg'}`}
+          alt={`Logo ${e.name}`}
           loading="lazy"
         />
       </span>
     )
   }
   return (
-    <span className={`logo-tile mono ${tamanho ?? ''}`} role="img" aria-label={`Selo ${e.nome}`}>
-      {e.curto}
+    <span className={`logo-tile mono ${size ?? ''}`} role="img" aria-label={`Selo ${e.name}`}>
+      {e.short}
     </span>
   )
 }

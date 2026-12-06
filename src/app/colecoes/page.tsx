@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { COLECOES } from '@/data/colecoes'
-import { empresasDaColecao } from '@/lib/dados'
+import { COLLECTIONS } from '@/data/collections'
+import { companiesOfCollection } from '@/lib/catalog'
 
 export const metadata: Metadata = {
   title: 'Coleções',
@@ -23,12 +23,12 @@ export default function Page() {
       </div>
       <section className="sec" style={{ paddingTop: 30 }}>
         <div className="wrap grid">
-          {COLECOES.map((c) => (
+          {COLLECTIONS.map((c) => (
             <Link key={c.slug} href={`/colecoes/${c.slug}/`} className="col-card">
-              <h3 className="d">{c.nome}</h3>
-              <p>{c.descricao}</p>
+              <h3 className="d">{c.name}</h3>
+              <p>{c.description}</p>
               <p>
-                <strong>{empresasDaColecao(c.slug).length} histórias →</strong>
+                <strong>{companiesOfCollection(c.slug).length} histórias →</strong>
               </p>
             </Link>
           ))}

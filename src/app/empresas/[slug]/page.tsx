@@ -2,23 +2,23 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import {
-  EMPRESAS,
-  anosAteBolsa,
-  empresaPorSlug,
-  formatarNumero,
-  pessoaPorSlug,
-  pessoasDaEmpresa,
-} from '@/lib/dados'
-import { COLECOES } from '@/data/colecoes'
-import { TIPOS } from '@/data/types'
-import { LogoEmpresa } from '@/components/CompanyLogo'
+  COMPANIES,
+  yearsToIpo,
+  companyBySlug,
+  formatNumber,
+  personBySlug,
+  peopleOfCompany,
+} from '@/lib/catalog'
+import { COLLECTIONS } from '@/data/collections'
+import { MILESTONE_LABELS } from '@/data/types'
+import { CompanyLogo } from '@/components/CompanyLogo'
 import { VideoEmbed } from '@/components/VideoEmbed'
-import { GraficoSerie } from '@/components/Chart'
-import { ChipsFontes, Fontes } from '@/components/SourceLinks'
+import { SeriesChart } from '@/components/Chart'
+import { SourceChips, SourceList } from '@/components/SourceLinks'
 
 export const dynamicParams = false
 export function generateStaticParams() {
-  return EMPRESAS.map((e) => ({ slug: e.slug }))
+  return COMPANIES.map((e) => ({ slug: e.slug }))
 }
 
 export async function generateMetadata({
@@ -26,74 +26,74 @@ export async function generateMetadata({
 }: {
   params: Promise<{ slug: string }>
 }): Promise<Metadata> {
-  const e = empresaPorSlug((await params).slug)
-  return e ? { title: e.nome, description: e.resumo } : {}
+  const e = companyBySlug((await params).slug)
+  return e ? { title: e.name, description: e.summary } : {}
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
-  const e = empresaPorSlug(slug)
+  const e = companyBySlug(slug)
   if (!e) notFound()
-  const i = EMPRESAS.indexOf(e)
-  const ant = EMPRESAS[(i - 1 + EMPRESAS.length) % EMPRESAS.length]
-  const prox = EMPRESAS[(i + 1) % EMPRESAS.length]
-  const p = e.pessoa ? pessoaPorSlug(e.pessoa) : undefined
-  const equipe = pessoasDaEmpresa(e.slug).filter((m) => m.slug !== e.pessoa)
-  const anos = anosAteBolsa(e)
-  const cols = COLECOES.filter((c) => e.colecoes.includes(c.slug))
+  const i = COMPANIES.indexOf(e)
+  const ant = COMPANIES[(i - 1 + COMPANIES.length) % COMPANIES.length]
+  const next = COMPANIES[(i + 1) % COMPANIES.length]
+  const p = e.person ? personBySlug(e.person) : undefined
+  const team = peopleOfCompany(e.slug).filter((m) => m.slug !== e.person)
+  const years = yearsToIpo(e)
+  const cols = COLLECTIONS.filter((c) => e.collections.includes(c.slug))
   return (
     <>
       <div className="pagehead">
         <div className="wrap">
           <p className="crumb">
-            <Link href="/">Início</Link> / <Link href="/empresas/">Empresas</Link> / {e.nome}
+            <Link href="/">Início</Link> / <Link href="/empresas/">Empresas</Link> / {e.name}
           </p>
           <div className="co-head">
-            <LogoEmpresa e={e} tamanho="lg" />
+            <CompanyLogo e={e} size="lg" />
             <div>
               <p className="tag">
-                {e.setor} · {e.pais}
+                {e.sector} · {e.country}
               </p>
-              <h1 className="d">{e.nome}</h1>
+              <h1 className="d">{e.name}</h1>
             </div>
           </div>
           <p>{e.intro}</p>
           <div className="facts">
             <div className="fact">
               <small>Fundação</small>
-              <b>{e.fundacao}</b>
+              <b>{e.founded}</b>
             </div>
             <div className="fact">
               <small>Origem</small>
-              <b>{e.cidade}</b>
+              <b>{e.city}</b>
             </div>
             <div className="fact">
               <small>Fundadores</small>
-              <b>{e.fundadores}</b>
+              <b>{e.founders}</b>
             </div>
             <div className="fact">
               <small>Liderança</small>
-              <b>{e.lider}</b>
+              <b>{e.leader}</b>
             </div>
-            {e.bolsa && (
+            {e.ipo && (
               <div className="fact">
                 <small>Abertura de capital</small>
                 <b>
-                  {e.bolsa}
-                  {anos !== null && ` (${anos} anos depois)`}
+                  {e.ipo}
+                  {years !== null && ` (${years} anos depois)`}
                 </b>
               </div>
             )}
-            {e.funcionarios && (
+            {e.employees && (
               <div className="fact">
-                <small>Funcionários ({e.funcionarios.ano})</small>
-                <b>{formatarNumero(e.funcionarios.n)}</b>
+                <small>Funcionários ({e.employees.year})</small>
+                <b>{formatNumber(e.employees.n)}</b>
               </div>
             )}
-            {e.origemLocal && (
+            {e.originPlace && (
               <div className="fact">
                 <small>Onde começou</small>
-                <b>{e.origemLocal}</b>
+                <b>{e.originPlace}</b>
               </div>
             )}
           </div>
@@ -101,7 +101,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
             <p style={{ marginTop: 18, display: 'flex', gap: 8, flexWrap: 'wrap' }}>
               {cols.map((c) => (
                 <Link key={c.slug} className="chip on" href={`/colecoes/${c.slug}/`}>
-                  {c.nome}
+                  {c.name}
                 </Link>
               ))}
             </p>
@@ -112,7 +112,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       <section className="sec" style={{ paddingTop: 30 }}>
         <div className="wrap box">
           <h2 className="d">A história da empresa</h2>
-          {e.historia.map((t) => (
+          {e.story.map((t) => (
             <p key={t} style={{ marginTop: 12 }}>
               {t}
             </p>
@@ -124,22 +124,22 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           <div className="box">
             <h2 className="d">Linha do tempo</h2>
             <ul className="tl">
-              {e.marcos.map((m) => (
-                <li key={m.ano + m.texto}>
-                  <span className="yr">{m.ano}</span>
-                  <span className="type">{TIPOS[m.tipo]}</span>
-                  <p>{m.texto}</p>
+              {e.milestones.map((m) => (
+                <li key={m.year + m.text}>
+                  <span className="yr">{m.year}</span>
+                  <span className="type">{MILESTONE_LABELS[m.type]}</span>
+                  <p>{m.text}</p>
                   <span className="src">
-                    Fonte: <Fontes ids={m.fontes} />
+                    Fonte: <SourceList ids={m.sources} />
                   </span>
                 </li>
               ))}
             </ul>
-            {e.brasil && (
+            {e.brazil && (
               <p style={{ marginTop: 10 }}>
-                <strong className="y">No Brasil, {e.brasil.ano}:</strong> {e.brasil.texto}{' '}
+                <strong className="y">No Brasil, {e.brazil.year}:</strong> {e.brazil.text}{' '}
                 <span style={{ fontSize: 12, opacity: 0.7 }}>
-                  Fonte: <Fontes ids={e.brasil.fontes} />
+                  Fonte: <SourceList ids={e.brazil.sources} />
                 </span>
               </p>
             )}
@@ -149,7 +149,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
               <div className="box">
                 <h2 className="d">Quem liderou</h2>
                 <p>
-                  <strong>{p.nome}</strong>, {p.papel}.{p.nasc ? ` Nasceu em ${p.nasc}.` : ''}
+                  <strong>{p.name}</strong>, {p.role}.{p.born ? ` Nasceu em ${p.born}.` : ''}
                 </p>
                 <p style={{ marginTop: 16 }}>
                   <Link className="pill" href={`/pessoas/${p.slug}/`}>
@@ -158,16 +158,16 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
                 </p>
               </div>
             )}
-            {equipe.length > 0 && (
+            {team.length > 0 && (
               <div className="box">
                 <h2 className="d">Quem ajudou a construir</h2>
                 <ul style={{ display: 'grid', gap: 10, listStyle: 'none', padding: 0 }}>
-                  {equipe.map((m) => (
+                  {team.map((m) => (
                     <li key={m.slug}>
                       <Link href={`/pessoas/${m.slug}/`}>
-                        <strong>{m.nome}</strong>
+                        <strong>{m.name}</strong>
                       </Link>
-                      , {m.papel}. {m.contribuicao}
+                      , {m.role}. {m.contribution}
                     </li>
                   ))}
                 </ul>
@@ -176,7 +176,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
             <div className="box">
               <h2 className="d">O que dá para aprender</h2>
               <div className="lessons">
-                {e.licoes.map((l) => (
+                {e.lessons.map((l) => (
                   <div key={l}>{l}</div>
                 ))}
               </div>
@@ -199,23 +199,23 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         </div>
       </section>
 
-      {e.serie && (
+      {e.series && (
         <section className="sec light">
           <div className="wrap">
-            <GraficoSerie titulo="Em números" serie={e.serie} />
+            <SeriesChart title="Em números" series={e.series} />
           </div>
         </section>
       )}
 
-      {e.atencao && (
+      {e.caution && (
         <section className="sec">
           <div className="wrap" style={{ display: 'grid', gap: 18 }}>
-            {e.atencao.map((a) => (
-              <div className="box warn" key={a.titulo}>
-                <h2 className="d">Ponto de atenção: {a.titulo}</h2>
-                <p>{a.texto}</p>
+            {e.caution.map((a) => (
+              <div className="box warn" key={a.title}>
+                <h2 className="d">Ponto de atenção: {a.title}</h2>
+                <p>{a.text}</p>
                 <p style={{ fontSize: 13, marginTop: 10, opacity: 0.8 }}>
-                  Fonte: <Fontes ids={a.fontes} />
+                  Fonte: <SourceList ids={a.sources} />
                 </p>
               </div>
             ))}
@@ -232,17 +232,17 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           <h2 className="d" style={{ fontSize: 'clamp(40px,6vw,80px)', marginBottom: 20 }}>
             Fontes de <em>pesquisa</em>
           </h2>
-          <ChipsFontes ids={[...e.fontes, ...(e.serie?.fontes ?? [])]} />
+          <SourceChips ids={[...e.sources, ...(e.series?.sources ?? [])]} />
         </div>
       </section>
 
       <section className="sec">
         <div className="wrap pn">
           <Link className="pill ghost" href={`/empresas/${ant.slug}/`}>
-            ← {ant.nome}
+            ← {ant.name}
           </Link>
-          <Link className="pill" href={`/empresas/${prox.slug}/`}>
-            {prox.nome} →
+          <Link className="pill" href={`/empresas/${next.slug}/`}>
+            {next.name} →
           </Link>
         </div>
       </section>

@@ -1,30 +1,30 @@
-export type Colecao = { slug: string; nome: string; descricao: string; nota?: string }
+export type Collection = { slug: string; name: string; description: string; note?: string }
 
-export const COLECOES: Colecao[] = [
+export const COLLECTIONS: Collection[] = [
   {
     slug: 'unicornios-brasileiros',
-    nome: 'Unicórnios brasileiros',
-    descricao:
+    name: 'Unicórnios brasileiros',
+    description:
       'Startups do país que chegaram a valer mais de US$ 1 bilhão antes de abrir capital, segundo a imprensa e bases de mercado.',
-    nota: 'Valor de mercado de empresa fechada é estimativa a partir de rodadas de investimento.',
+    note: 'Valor de mercado de empresa fechada é estimativa a partir de rodadas de investimento.',
   },
   {
     slug: 'garagem',
-    nome: 'Nasceram em lugares improvisados',
-    descricao:
+    name: 'Nasceram em lugares improvisados',
+    description:
       'Garagens, dormitórios, apartamentos e até lanchonetes: onde começaram algumas das maiores empresas do mundo.',
   },
   {
     slug: 'saida-forcada',
-    nome: 'Fundadores que saíram à força',
-    descricao:
+    name: 'Fundadores que saíram à força',
+    description:
       'Líderes que foram afastados ou pressionados a deixar o cargo da própria empresa, e o que aconteceu depois.',
-    nota: 'Cada caso tem circunstâncias próprias. Veja o contexto na página de cada empresa.',
+    note: 'Cada caso tem circunstâncias próprias. Veja o contexto na página de cada empresa.',
   },
   {
     slug: 'quase-faliram',
-    nome: 'Empresas que quase faliram',
-    descricao:
+    name: 'Empresas que quase faliram',
+    description:
       'Crises de caixa, falhas técnicas e pandemia: histórias de empresas que chegaram perto do fim e seguiram.',
   },
 ]

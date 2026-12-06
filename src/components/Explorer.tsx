@@ -1,24 +1,26 @@
 'use client'
 import { useMemo, useState } from 'react'
-import { EMPRESAS, decada, filtrarEmpresas } from '@/lib/dados'
-import { CardEmpresa } from './Cards'
+import { COMPANIES, decade, filterCompanies } from '@/lib/catalog'
+import { CompanyCard } from './Cards'
 
-const SETORES = [...new Set(EMPRESAS.map((e) => e.setor))].sort((a, b) =>
+const SECTORS = [...new Set(COMPANIES.map((e) => e.sector))].sort((a, b) =>
   a.localeCompare(b, 'pt-BR'),
 )
-const PAISES = [...new Set(EMPRESAS.map((e) => e.pais))].sort((a, b) => a.localeCompare(b, 'pt-BR'))
-const DECADAS = [...new Set(EMPRESAS.map((e) => decada(e.fundacao)))].sort()
+const COUNTRIES = [...new Set(COMPANIES.map((e) => e.country))].sort((a, b) =>
+  a.localeCompare(b, 'pt-BR'),
+)
+const DECADES = [...new Set(COMPANIES.map((e) => decade(e.founded)))].sort()
 
 export function Explorer() {
-  const [q, setQ] = useState('')
-  const [setor, setSetor] = useState('')
-  const [pais, setPais] = useState('')
-  const [dec, setDec] = useState('')
-  const lista = useMemo(
-    () => filtrarEmpresas(EMPRESAS, { q, setor, pais, decada: dec }),
-    [q, setor, pais, dec],
+  const [q, setQuery] = useState('')
+  const [sector, setSector] = useState('')
+  const [country, setCountry] = useState('')
+  const [decadeLabel, setDecadeLabel] = useState('')
+  const list = useMemo(
+    () => filterCompanies(COMPANIES, { q, sector: sector, country: country, decade: decadeLabel }),
+    [q, sector, country, decadeLabel],
   )
-  const limpo = !q && !setor && !pais && !dec
+  const clean = !q && !sector && !country && !decadeLabel
   return (
     <>
       <div className="filters" role="search">
@@ -27,38 +29,38 @@ export function Explorer() {
           aria-label="Filtrar por nome, setor ou fundador"
           placeholder="Filtrar por nome, setor ou fundador"
           value={q}
-          onChange={(e) => setQ(e.target.value)}
+          onChange={(e) => setQuery(e.target.value)}
         />
-        <select aria-label="Setor" value={setor} onChange={(e) => setSetor(e.target.value)}>
+        <select aria-label="Setor" value={sector} onChange={(e) => setSector(e.target.value)}>
           <option value="">Todos os setores</option>
-          {SETORES.map((s) => (
+          {SECTORS.map((s) => (
             <option key={s}>{s}</option>
           ))}
         </select>
-        <select aria-label="País" value={pais} onChange={(e) => setPais(e.target.value)}>
+        <select aria-label="País" value={country} onChange={(e) => setCountry(e.target.value)}>
           <option value="">Todos os países</option>
-          {PAISES.map((s) => (
+          {COUNTRIES.map((s) => (
             <option key={s}>{s}</option>
           ))}
         </select>
         <select
           aria-label="Década de fundação"
-          value={dec}
-          onChange={(e) => setDec(e.target.value)}
+          value={decadeLabel}
+          onChange={(e) => setDecadeLabel(e.target.value)}
         >
           <option value="">Qualquer década</option>
-          {DECADAS.map((s) => (
+          {DECADES.map((s) => (
             <option key={s}>{s}</option>
           ))}
         </select>
-        {!limpo && (
+        {!clean && (
           <button
             className="chip on"
             onClick={() => {
-              setQ('')
-              setSetor('')
-              setPais('')
-              setDec('')
+              setQuery('')
+              setSector('')
+              setCountry('')
+              setDecadeLabel('')
             }}
           >
             Limpar filtros
@@ -66,14 +68,14 @@ export function Explorer() {
         )}
       </div>
       <p className="count" aria-live="polite">
-        {lista.length} de {EMPRESAS.length} empresas
+        {list.length} de {COMPANIES.length} empresas
       </p>
       <div className="grid">
-        {lista.map((e) => (
-          <CardEmpresa key={e.slug} e={e} />
+        {list.map((e) => (
+          <CompanyCard key={e.slug} e={e} />
         ))}
       </div>
-      {lista.length === 0 && <p>Nenhuma empresa com esses filtros.</p>}
+      {list.length === 0 && <p>Nenhuma empresa com esses filtros.</p>}
     </>
   )
 }

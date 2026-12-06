@@ -1,18 +1,18 @@
-import type { Fonte } from './types.ts'
-import { FONTES_EXTRA } from './fontes-extra.ts'
+import type { Source } from './types.ts'
+import { EXTRA_SOURCES } from './sources-extra.ts'
 
-const w = (t: string, p: string): Fonte => ({
-  titulo: `${t} (Wikipédia)`,
+const w = (t: string, p: string): Source => ({
+  title: `${t} (Wikipédia)`,
   url: `https://en.wikipedia.org/wiki/${p}`,
 })
 
-const wp = (t: string, p: string): Fonte => ({
-  titulo: `${t} (Wikipédia)`,
+const wp = (t: string, p: string): Source => ({
+  title: `${t} (Wikipédia)`,
   url: `https://pt.wikipedia.org/wiki/${p}`,
 })
 
-export const FONTES: Record<string, Fonte> = {
-  ...FONTES_EXTRA,
+export const SOURCES: Record<string, Source> = {
+  ...EXTRA_SOURCES,
   spacex: w('SpaceX', 'SpaceX'),
   starlink: w('Starlink', 'Starlink'),
   musk: w('Elon Musk', 'Elon_Musk'),
@@ -63,30 +63,30 @@ export const FONTES: Record<string, Fonte> = {
   vale: w('Vale S.A.', 'Vale_S.A.'),
   brumadinho: w('Desastre de Brumadinho', 'Brumadinho_dam_disaster'),
   unicornio: w('Unicórnio (finanças)', 'Unicorn_(finance)'),
-  // Relações com investidores (dados financeiros e operacionais)
+  // Investor relations (financial and operating data)
   irAmazon: {
-    titulo: 'Amazon: relações com investidores (relatórios anuais)',
+    title: 'Amazon: relações com investidores (relatórios anuais)',
     url: 'https://ir.aboutamazon.com/',
   },
-  irNvidia: { titulo: 'Nvidia: relações com investidores', url: 'https://investor.nvidia.com/' },
-  irNubank: { titulo: 'Nubank: relações com investidores', url: 'https://www.investidores.nu/' },
-  irTesla: { titulo: 'Tesla: relações com investidores', url: 'https://ir.tesla.com/' },
-  irApple: { titulo: 'Apple: relações com investidores', url: 'https://investor.apple.com/' },
-  irAlphabet: { titulo: 'Alphabet: relações com investidores', url: 'https://abc.xyz/investor/' },
-  irMeta: { titulo: 'Meta: relações com investidores', url: 'https://investor.atmeta.com/' },
+  irNvidia: { title: 'Nvidia: relações com investidores', url: 'https://investor.nvidia.com/' },
+  irNubank: { title: 'Nubank: relações com investidores', url: 'https://www.investidores.nu/' },
+  irTesla: { title: 'Tesla: relações com investidores', url: 'https://ir.tesla.com/' },
+  irApple: { title: 'Apple: relações com investidores', url: 'https://investor.apple.com/' },
+  irAlphabet: { title: 'Alphabet: relações com investidores', url: 'https://abc.xyz/investor/' },
+  irMeta: { title: 'Meta: relações com investidores', url: 'https://investor.atmeta.com/' },
   irMicrosoft: {
-    titulo: 'Microsoft: relações com investidores',
+    title: 'Microsoft: relações com investidores',
     url: 'https://www.microsoft.com/en-us/investor',
   },
-  irNetflix: { titulo: 'Netflix: relações com investidores', url: 'https://ir.netflix.net/' },
+  irNetflix: { title: 'Netflix: relações com investidores', url: 'https://ir.netflix.net/' },
   irSpotify: {
-    titulo: 'Spotify: relações com investidores',
+    title: 'Spotify: relações com investidores',
     url: 'https://investors.spotify.com/',
   },
-  irAirbnb: { titulo: 'Airbnb: relações com investidores', url: 'https://investors.airbnb.com/' },
-  irUber: { titulo: 'Uber: relações com investidores', url: 'https://investor.uber.com/' },
+  irAirbnb: { title: 'Airbnb: relações com investidores', url: 'https://investors.airbnb.com/' },
+  irUber: { title: 'Uber: relações com investidores', url: 'https://investor.uber.com/' },
   irMl: {
-    titulo: 'Mercado Libre: relações com investidores',
+    title: 'Mercado Libre: relações com investidores',
     url: 'https://investor.mercadolibre.com/',
   },
   harvard: w('Facemash', 'Facemash'),
@@ -104,8 +104,8 @@ export const FONTES: Record<string, Fonte> = {
   ftcAmazon: w('Amazon (empresa), disputas judiciais', 'Amazon_(company)'),
 }
 
-export function fonte(id: string): Fonte {
-  const f = FONTES[id]
+export function getSource(id: string): Source {
+  const f = SOURCES[id]
   if (!f) throw new Error(`Fonte inexistente: ${id}`)
   return f
 }

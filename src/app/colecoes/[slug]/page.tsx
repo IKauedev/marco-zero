@@ -1,43 +1,43 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { COLECOES } from '@/data/colecoes'
-import { colecaoPorSlug, empresasDaColecao } from '@/lib/dados'
-import { CardEmpresa } from '@/components/Cards'
+import { COLLECTIONS } from '@/data/collections'
+import { collectionBySlug, companiesOfCollection } from '@/lib/catalog'
+import { CompanyCard } from '@/components/Cards'
 
 export const dynamicParams = false
 export function generateStaticParams() {
-  return COLECOES.map((c) => ({ slug: c.slug }))
+  return COLLECTIONS.map((c) => ({ slug: c.slug }))
 }
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ slug: string }>
 }): Promise<Metadata> {
-  const c = colecaoPorSlug((await params).slug)
-  return c ? { title: c.nome, description: c.descricao } : {}
+  const c = collectionBySlug((await params).slug)
+  return c ? { title: c.name, description: c.description } : {}
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
-  const c = colecaoPorSlug((await params).slug)
+  const c = collectionBySlug((await params).slug)
   if (!c) notFound()
-  const lista = empresasDaColecao(c.slug)
+  const list = companiesOfCollection(c.slug)
   return (
     <>
       <div className="pagehead">
         <div className="wrap">
           <p className="crumb">
-            <Link href="/colecoes/">Coleções</Link> / {c.nome}
+            <Link href="/colecoes/">Coleções</Link> / {c.name}
           </p>
-          <h1 className="d">{c.nome}</h1>
-          <p>{c.descricao}</p>
-          {c.nota && <p className="note">{c.nota}</p>}
+          <h1 className="d">{c.name}</h1>
+          <p>{c.description}</p>
+          {c.note && <p className="note">{c.note}</p>}
         </div>
       </div>
       <section className="sec" style={{ paddingTop: 30 }}>
         <div className="wrap grid">
-          {lista.map((e) => (
-            <CardEmpresa key={e.slug} e={e} />
+          {list.map((e) => (
+            <CompanyCard key={e.slug} e={e} />
           ))}
         </div>
       </section>

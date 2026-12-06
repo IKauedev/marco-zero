@@ -1,20 +1,20 @@
-import type { Fonte } from './types.ts'
+import type { Source } from './types.ts'
 
-const w = (t: string, p: string): Fonte => ({
-  titulo: `${t} (Wikipédia)`,
+const w = (t: string, p: string): Source => ({
+  title: `${t} (Wikipédia)`,
   url: `https://en.wikipedia.org/wiki/${p}`,
 })
-const wp = (t: string, p: string): Fonte => ({
-  titulo: `${t} (Wikipédia)`,
+const wp = (t: string, p: string): Source => ({
+  title: `${t} (Wikipédia)`,
   url: `https://pt.wikipedia.org/wiki/${p}`,
 })
-const sec = (nome: string, cik: number): Fonte => ({
-  titulo: `${nome}: relatórios na SEC (EDGAR)`,
+const sec = (name: string, cik: number): Source => ({
+  title: `${name}: relatórios na SEC (EDGAR)`,
   url: `https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${cik}&type=10-K`,
 })
 
-export const FONTES_EXTRA: Record<string, Fonte> = {
-  // Documentos oficiais na SEC (o site bloqueia robôs, mas abre no navegador)
+export const EXTRA_SOURCES: Record<string, Source> = {
+  // Official SEC filings (the site blocks bots, but opens in a browser)
   secAmazon: sec('Amazon', 1018724),
   secTesla: sec('Tesla', 1318605),
   secNvidia: sec('Nvidia', 1045810),
@@ -26,7 +26,7 @@ export const FONTES_EXTRA: Record<string, Fonte> = {
   secAirbnb: sec('Airbnb', 1559720),
   secUber: sec('Uber', 1543151),
   secMl: sec('MercadoLibre', 1099590),
-  // Pessoas (Wikipédia em inglês)
+  // People (English Wikipedia)
   shotwell: w('Gwynne Shotwell', 'Gwynne_Shotwell'),
   eberhard: w('Martin Eberhard', 'Martin_Eberhard'),
   tarpenning: w('Marc Tarpenning', 'Marc_Tarpenning'),
@@ -59,7 +59,7 @@ export const FONTES_EXTRA: Record<string, Fonte> = {
   brockman: w('Greg Brockman', 'Greg_Brockman'),
   sutskever: w('Ilya Sutskever', 'Ilya_Sutskever'),
   murati: w('Mira Murati', 'Mira_Murati'),
-  // Brasil (Wikipédia em português)
+  // Brazil (Portuguese Wikipedia)
   junqueira: wp('Cristina Junqueira', 'Cristina_Junqueira'),
   mlpt: wp('Mercado Livre', 'Mercado_Livre'),
   frederico: wp('Frederico Trajano', 'Frederico_Trajano'),
@@ -80,12 +80,56 @@ export const FONTES_EXTRA: Record<string, Fonte> = {
   agnelli: wp('Roger Agnelli', 'Roger_Agnelli'),
   ambevpt: wp('Ambev', 'Ambev'),
   cadeIfood: wp('iFood (processos no Cade)', 'IFood'),
+  // Companies added in the third batch
+  alibaba: w('Alibaba Group', 'Alibaba_Group'),
+  nike: w('Nike, Inc.', 'Nike,_Inc.'),
+  walmart: w('Walmart', 'Walmart'),
+  intel: w('Intel', 'Intel'),
+  salesforce: w('Salesforce', 'Salesforce'),
+  stripe: w('Stripe', 'Stripe,_Inc.'),
+  xp: wp('XP Inc.', 'XP_Inc.'),
+  weg: wp('WEG S.A.', 'WEG_S.A.'),
+  azul: wp('Azul Linhas Aéreas Brasileiras', 'Azul_Linhas_A%C3%A9reas_Brasileiras'),
+  localiza: wp('Localiza', 'Localiza'),
+  secNike: sec('Nike', 320187),
+  secWalmart: sec('Walmart', 104169),
+  secIntel: sec('Intel', 50863),
+  secSalesforce: sec('Salesforce', 1108524),
+  secAlibaba: {
+    title: 'Alibaba: relatórios na SEC (EDGAR)',
+    url: 'https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1577552&type=20-F',
+  },
+  // People
+  jackma: w('Jack Ma', 'Jack_Ma'),
+  tsai: w('Joseph Tsai', 'Joseph_Tsai'),
+  dzhang: w('Daniel Zhang', 'Daniel_Zhang'),
+  ewu: w('Eddie Wu', 'Eddie_Wu'),
+  bowerman: w('Bill Bowerman', 'Bill_Bowerman'),
+  pknight: w('Phil Knight', 'Phil_Knight'),
+  davidson: w('Carolyn Davidson', 'Carolyn_Davidson'),
+  swalton: w('Sam Walton', 'Sam_Walton'),
+  bwalton: w('Bud Walton', 'Bud_Walton'),
+  dglass: w('David Glass', 'David_Glass'),
+  mcmillon: w('Doug McMillon', 'Doug_McMillon'),
+  noyce: w('Robert Noyce', 'Robert_Noyce'),
+  moore: w('Gordon Moore', 'Gordon_Moore'),
+  grove: w('Andrew Grove', 'Andrew_Grove'),
+  rock: w('Arthur Rock', 'Arthur_Rock'),
+  benioff: w('Marc Benioff', 'Marc_Benioff'),
+  pcollison: w('Patrick Collison', 'Patrick_Collison'),
+  jcollison: w('John Collison', 'John_Collison'),
+  neeleman: wp('David Neeleman', 'David_Neeleman'),
+  janot: wp('Pedro Janot', 'Pedro_Janot'),
+  beting: wp('Gianfranco Beting', 'Gianfranco_Beting'),
+  voigt: wp('Werner Ricardo Voigt', 'Werner_Ricardo_Voigt'),
+  eggon: wp('Eggon João da Silva', 'Eggon_Jo%C3%A3o_da_Silva'),
+  werninghaus: wp('Geraldo Werninghaus', 'Geraldo_Werninghaus'),
   ytPenha: {
-    titulo: 'André Penha, cofundador e CTO do QuintoAndar (Remessa Talks, YouTube)',
+    title: 'André Penha, cofundador e CTO do QuintoAndar (Remessa Talks, YouTube)',
     url: 'https://www.youtube.com/watch?v=HGuqVOChuhU',
   },
   secNote: {
-    titulo: 'SEC: API de dados financeiros (XBRL)',
+    title: 'SEC: API de dados financeiros (XBRL)',
     url: 'https://www.sec.gov/search-filings/edgar-application-programming-interfaces',
   },
 }

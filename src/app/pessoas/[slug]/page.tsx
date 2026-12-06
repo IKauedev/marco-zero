@@ -1,46 +1,46 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { PESSOAS } from '@/lib/dados'
-import { empresaPorSlug, pessoaPorSlug } from '@/lib/dados'
-import { fonte } from '@/data/fontes'
-import { LogoEmpresa } from '@/components/CompanyLogo'
-import { ChipsFontes } from '@/components/SourceLinks'
+import { PEOPLE } from '@/lib/catalog'
+import { companyBySlug, personBySlug } from '@/lib/catalog'
+import { getSource } from '@/data/sources'
+import { CompanyLogo } from '@/components/CompanyLogo'
+import { SourceChips } from '@/components/SourceLinks'
 
 export const dynamicParams = false
 export function generateStaticParams() {
-  return PESSOAS.map((p) => ({ slug: p.slug }))
+  return PEOPLE.map((p) => ({ slug: p.slug }))
 }
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ slug: string }>
 }): Promise<Metadata> {
-  const p = pessoaPorSlug((await params).slug)
-  return p ? { title: p.nome, description: `${p.nome}: ${p.papel}.` } : {}
+  const p = personBySlug((await params).slug)
+  return p ? { title: p.name, description: `${p.name}: ${p.role}.` } : {}
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
-  const p = pessoaPorSlug((await params).slug)
+  const p = personBySlug((await params).slug)
   if (!p) notFound()
-  const e = empresaPorSlug(p.empresa)!
-  const blocos: [string, string | undefined][] = [
-    ['Como ajudou a empresa', p.contribuicao],
-    ['Formação', p.formacao],
-    ['O começo', p.comeco],
-    ['O primeiro tropeço', p.fracasso],
-    ['Uma decisão difícil', p.decisao],
+  const e = companyBySlug(p.company)!
+  const blocks: [string, string | undefined][] = [
+    ['Como ajudou a empresa', p.contribution],
+    ['Formação', p.education],
+    ['O começo', p.beginning],
+    ['O primeiro tropeço', p.firstFailure],
+    ['Uma decisão difícil', p.hardDecision],
   ]
   return (
     <>
       <div className="pagehead">
         <div className="wrap">
           <p className="crumb">
-            <Link href="/">Início</Link> / <Link href="/pessoas/">Pessoas</Link> / {p.nome}
+            <Link href="/">Início</Link> / <Link href="/pessoas/">Pessoas</Link> / {p.name}
           </p>
-          <p className="tag">{p.papel}</p>
-          <h1 className="d">{p.nome}</h1>
-          {p.nasc && <p>Nasceu em {p.nasc}.</p>}
+          <p className="tag">{p.role}</p>
+          <h1 className="d">{p.name}</h1>
+          {p.born && <p>Nasceu em {p.born}.</p>}
           <p style={{ marginTop: 22 }}>
             <Link
               href={`/empresas/${e.slug}/`}
@@ -51,38 +51,38 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
                 textDecoration: 'none',
               }}
             >
-              <LogoEmpresa e={e} tamanho="sm" /> <span className="y">{e.nome} →</span>
+              <CompanyLogo e={e} size="sm" /> <span className="y">{e.name} →</span>
             </Link>
           </p>
         </div>
       </div>
       <section className="sec" style={{ paddingTop: 30 }}>
         <div className="wrap" style={{ display: 'grid', gap: 18 }}>
-          {blocos
+          {blocks
             .filter(([, t]) => t)
-            .map(([t, txt]) => (
+            .map(([t, body]) => (
               <div className="box" key={t}>
                 <h2 className="d">{t}</h2>
-                <p>{txt}</p>
+                <p>{body}</p>
               </div>
             ))}
         </div>
       </section>
-      {p.frases?.map((f) => (
+      {p.quotes?.map((f) => (
         <section className="sec yel" key={f.original}>
           <div className="wrap">
             <p className="tag">Frase, com fonte</p>
             <blockquote className="quote" lang="en" style={{ margin: '14px 0' }}>
               “{f.original}”
               <small>
-                Tradução livre: “{f.traducao}” · {f.contexto} ·{' '}
+                Tradução livre: “{f.translation}” · {f.context} ·{' '}
                 <a
-                  href={fonte(f.fonte).url}
+                  href={getSource(f.getSource).url}
                   target="_blank"
                   rel="noopener noreferrer"
                   style={{ textDecoration: 'underline' }}
                 >
-                  {fonte(f.fonte).titulo}
+                  {getSource(f.getSource).title}
                 </a>
               </small>
             </blockquote>
@@ -94,7 +94,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           <h2 className="d" style={{ fontSize: 48, marginBottom: 16 }}>
             Fontes
           </h2>
-          <ChipsFontes ids={p.fontes} />
+          <SourceChips ids={p.sources} />
         </div>
       </section>
     </>

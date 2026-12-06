@@ -1,66 +1,73 @@
 'use client'
 import { useMemo, useState } from 'react'
 import Link from 'next/link'
-import { todosMarcos, EMPRESAS } from '@/lib/dados'
-import { TIPOS, type TipoMarco } from '@/data/types'
-import { LogoEmpresa } from './CompanyLogo'
-import { Fontes } from './SourceLinks'
+import { allMilestones, COMPANIES } from '@/lib/catalog'
+import { MILESTONE_LABELS, type MilestoneType } from '@/data/types'
+import { CompanyLogo } from './CompanyLogo'
+import { SourceList } from './SourceLinks'
 
-const TODOS = todosMarcos()
+const ALL_MILESTONES = allMilestones()
 
 export function TimelineView() {
-  const [tipo, setTipo] = useState<TipoMarco | ''>('')
-  const [emp, setEmp] = useState('')
-  const lista = useMemo(
-    () => TODOS.filter((m) => (!tipo || m.tipo === tipo) && (!emp || m.empresa.slug === emp)),
-    [tipo, emp],
+  const [type, setType] = useState<MilestoneType | ''>('')
+  const [companyFilter, setCompanyFilter] = useState('')
+  const list = useMemo(
+    () =>
+      ALL_MILESTONES.filter(
+        (m) => (!type || m.type === type) && (!companyFilter || m.company.slug === companyFilter),
+      ),
+    [type, companyFilter],
   )
-  const anos = [...new Set(lista.map((m) => m.ano))]
+  const years = [...new Set(list.map((m) => m.year))]
   return (
     <>
       <div className="filters">
-        <button className={`chip ${tipo === '' ? 'on' : ''}`} onClick={() => setTipo('')}>
+        <button className={`chip ${type === '' ? 'on' : ''}`} onClick={() => setType('')}>
           Todos os tipos
         </button>
-        {(Object.keys(TIPOS) as TipoMarco[]).map((t) => (
+        {(Object.keys(MILESTONE_LABELS) as MilestoneType[]).map((t) => (
           <button
             key={t}
-            className={`chip ${tipo === t ? 'on' : ''}`}
-            aria-pressed={tipo === t}
-            onClick={() => setTipo(t)}
+            className={`chip ${type === t ? 'on' : ''}`}
+            aria-pressed={type === t}
+            onClick={() => setType(t)}
           >
-            {TIPOS[t]}
+            {MILESTONE_LABELS[t]}
           </button>
         ))}
-        <select aria-label="Empresa" value={emp} onChange={(e) => setEmp(e.target.value)}>
+        <select
+          aria-label="Empresa"
+          value={companyFilter}
+          onChange={(e) => setCompanyFilter(e.target.value)}
+        >
           <option value="">Todas as empresas</option>
-          {EMPRESAS.map((e) => (
+          {COMPANIES.map((e) => (
             <option key={e.slug} value={e.slug}>
-              {e.nome}
+              {e.name}
             </option>
           ))}
         </select>
       </div>
       <p className="count" aria-live="polite">
-        {lista.length} marcos entre {anos[0]} e {anos[anos.length - 1]}
+        {list.length} marcos entre {years[0]} e {years[years.length - 1]}
       </p>
-      {anos.map((ano) => (
-        <div className="ruler" key={ano}>
-          <div className="yr">{ano}</div>
+      {years.map((year) => (
+        <div className="ruler" key={year}>
+          <div className="yr">{year}</div>
           <div className="evs">
-            {lista
-              .filter((m) => m.ano === ano)
+            {list
+              .filter((m) => m.year === year)
               .map((m) => (
-                <div className="ev" key={m.empresa.slug + m.texto}>
-                  <LogoEmpresa e={m.empresa} tamanho="sm" />
+                <div className="ev" key={m.company.slug + m.text}>
+                  <CompanyLogo e={m.company} size="sm" />
                   <div>
-                    <Link className="n" href={`/empresas/${m.empresa.slug}/`}>
-                      {m.empresa.nome}
+                    <Link className="n" href={`/empresas/${m.company.slug}/`}>
+                      {m.company.name}
                     </Link>
-                    <span className="type">{TIPOS[m.tipo]}</span>
-                    <p>{m.texto}</p>
+                    <span className="type">{MILESTONE_LABELS[m.type]}</span>
+                    <p>{m.text}</p>
                     <div className="src">
-                      Fonte: <Fontes ids={m.fontes} />
+                      Fonte: <SourceList ids={m.sources} />
                     </div>
                   </div>
                 </div>

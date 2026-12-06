@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { Marca } from './Brand'
+import { Brand } from './Brand'
 
 export function Footer() {
   return (
@@ -26,7 +26,7 @@ export function Footer() {
           <Link href="/fontes/">Fontes e método</Link>
         </div>
         <div>
-          <Marca size={48} />
+          <Brand size={48} />
         </div>
       </div>
       <small>
