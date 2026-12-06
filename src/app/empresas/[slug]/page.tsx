@@ -214,6 +214,29 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         </section>
       )}
 
+      {e.failures && (
+        <section className="sec">
+          <div className="wrap" style={{ display: 'grid', gap: 18 }}>
+            <h2 className="d">O que deu errado</h2>
+            {e.failures.map((x) => (
+              <div className="box" key={x.title}>
+                <h3 className="d">
+                  {x.title} <em>({x.year})</em>
+                </h3>
+                <p>{x.text}</p>
+                <p style={{ fontSize: 13, marginTop: 10, opacity: 0.8 }}>
+                  Fonte: <SourceList ids={x.sources} />
+                </p>
+              </div>
+            ))}
+            <p className="note">
+              Um produto que não deu certo não define a empresa; aqui ele aparece com o contexto da
+              fonte.
+            </p>
+          </div>
+        </section>
+      )}
+
       {e.caution && (
         <section className="sec">
           <div className="wrap" style={{ display: 'grid', gap: 18 }}>
@@ -239,7 +262,13 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           <h2 className="d" style={{ fontSize: 'clamp(40px,6vw,80px)', marginBottom: 20 }}>
             Fontes de <em>pesquisa</em>
           </h2>
-          <SourceChips ids={[...e.sources, ...(e.series?.sources ?? [])]} />
+          <SourceChips
+            ids={[
+              ...e.sources,
+              ...(e.series?.sources ?? []),
+              ...(e.failures ?? []).flatMap((x) => x.sources),
+            ]}
+          />
         </div>
       </section>
 

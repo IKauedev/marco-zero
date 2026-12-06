@@ -175,5 +175,51 @@
     "file": "Localiza logo 2022.svg",
     "page": "https://commons.wikimedia.org/wiki/File:Localiza_logo_2022.svg",
     "license": "Public domain"
+  },
+  "nintendo": {
+    "file": "Nintendo.svg",
+    "page": "https://commons.wikimedia.org/wiki/File:Nintendo.svg",
+    "license": "Public domain"
+  },
+  "nokia": {
+    "file": "Nokia wordmark.svg",
+    "page": "https://commons.wikimedia.org/wiki/File:Nokia_wordmark.svg",
+    "license": "Public domain"
+  },
+  "inditex": {
+    "file": "Inditex logo black.svg",
+    "page": "https://commons.wikimedia.org/wiki/File:Inditex_logo_black.svg",
+    "license": "Public domain"
+  },
+  "moderna": {
+    "file": "Moderna logo.svg",
+    "page": "https://commons.wikimedia.org/wiki/File:Moderna_logo.svg",
+    "license": "Public domain"
+  },
+  "itau": {
+    "file": "Itaú Unibanco logo 2023.svg",
+    "page": "https://commons.wikimedia.org/wiki/File:Ita%C3%BA_Unibanco_logo_2023.svg",
+    "license": "Public domain"
+  },
+  "petrobras": {
+    "file": "Petrobras horizontal logo.svg",
+    "page": "https://commons.wikimedia.org/wiki/File:Petrobras_horizontal_logo.svg",
+    "license": "Public domain"
+  },
+  "renner": {
+    "file": "Logotipo das Lojas Renner.svg",
+    "page": "https://commons.wikimedia.org/wiki/File:Logotipo_das_Lojas_Renner.svg",
+    "license": "Public domain"
+  },
+  "gol": {
+    "file": "Gol Linhas Aéreas Inteligentes logo (2015, without the slogan).svg",
+    "page": "https://commons.wikimedia.org/wiki/File:Gol_Linhas_A%C3%A9reas_Inteligentes_logo_(2015%2C_without_the_slogan).svg",
+    "license": "Public domain"
+  },
+  "hotmart": {
+    "file": "Hotmart Logo.svg",
+    "page": "https://commons.wikimedia.org/wiki/File:Hotmart_Logo.svg",
+    "license": "CC BY 4.0",
+    "author": "Est.31"
   }
 }

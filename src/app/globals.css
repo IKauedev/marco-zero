@@ -1450,3 +1450,10 @@ em {
   align-items: center;
   gap: 14px;
 }
+.people-list {
+  display: grid;
+  gap: 12px;
+  list-style: none;
+  margin-top: 24px;
+  padding: 0;
+}

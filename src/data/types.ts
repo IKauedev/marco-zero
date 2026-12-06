@@ -15,6 +15,8 @@ export type Video = { id: string; title: string; channel: string }
 
 export type Milestone = { year: number; text: string; type: MilestoneType; sources: string[] }
 
+export type Failure = { year: number; title: string; text: string; sources: string[] }
+
 export type Series = {
   label: string
   unit: string
@@ -44,6 +46,7 @@ export type Company = {
   milestones: Milestone[]
   lessons: string[]
   caution?: { title: string; text: string; sources: string[] }[]
+  failures?: Failure[] // products or decisions that went wrong
   series?: Series
   employees?: { n: number; year: number }
   brazil?: { year: number; text: string; sources: string[] }

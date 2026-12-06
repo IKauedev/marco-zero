@@ -33,5 +33,14 @@
   "xp": ["XP Inc. Logo.svg"],
   "weg": ["WEG Equipamentos Elétricos.svg"],
   "azul": ["Logo da Azul Linhas Aéreas Brasileiras.svg"],
-  "localiza": ["Localiza logo 2022.svg"]
+  "localiza": ["Localiza logo 2022.svg"],
+  "nintendo": ["Nintendo.svg", "Nintendo logo.svg", "Nintendo-Logo.svg"],
+  "nokia": ["Nokia wordmark.svg", "Nokia 2023.svg"],
+  "inditex": ["Inditex logo black.svg", "Inditex.svg"],
+  "moderna": ["Moderna logo.svg"],
+  "itau": ["Itaú Unibanco logo 2023.svg"],
+  "petrobras": ["Petrobras horizontal logo.svg", "Petrobras-Logo.svg"],
+  "renner": ["Logotipo das Lojas Renner.svg"],
+  "gol": ["Gol Linhas Aéreas Inteligentes logo (2015, without the slogan).svg"],
+  "hotmart": ["Hotmart Logo.svg", "Hotmart logo.svg"]
 }

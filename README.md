@@ -16,7 +16,7 @@ node scripts/check-links.mjs   # confere os links de fontes
 - `src/data/`: texto, números e fontes (`sources.ts` é o registro; todo id citado precisa existir).
 - `src/lib/`: busca, filtros, quiz e cálculos, com teste.
 - `src/components/`: interface (gráficos em SVG próprio, mapa com d3-geo no build).
-- Rotas: `/`, `/empresas`, `/empresas/[slug]`, `/pessoas`, `/pessoas/[slug]`, `/colecoes`, `/colecoes/[slug]`, `/linha-do-tempo`, `/comparador`, `/mapa`, `/quiz`, `/fontes`.
+- Rotas: `/`, `/empresas`, `/empresas/[slug]`, `/pessoas`, `/pessoas/[slug]`, `/colecoes`, `/colecoes/[slug]` (grupos de empresas e de pessoas), `/linha-do-tempo`, `/comparador`, `/mapa`, `/quiz`, `/fontes`.
 
 ## Qualidade dos dados
 
@@ -25,7 +25,7 @@ Os textos foram escritos a partir de fontes públicas (Wikipédia e páginas de 
 ## Histórias, equipe e vídeos
 
 Cada empresa traz a história em texto (`src/data/extras.ts`), as pessoas que ajudaram a construí-la
-(`src/data/people-team.ts`) e vídeos do YouTube checados pelo oEmbed, carregados só após o clique.
+(`src/data/people-team.ts`) e vídeos do YouTube checados pelo oEmbed, carregados só após o clique. Produtos que fracassaram ficam em `failures` de cada empresa (seção "O que deu errado"), e coleções podem listar pessoas (`people` em `src/data/collections.ts`).
 
 ## Convenções de código
 

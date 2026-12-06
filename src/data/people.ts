@@ -243,4 +243,150 @@ export const PEOPLE: Person[] = [
     hardDecision: 'Defendeu a criação de uma empresa para produzir o Bandeirante em série.',
     sources: ['ozires', 'embraer'],
   },
+  {
+    slug: 'robert-noyce',
+    name: 'Robert Noyce',
+    company: 'intel',
+    role: 'Cofundador da Intel',
+    contribution:
+      'Físico e coinventor do circuito integrado; saiu da Fairchild para fundar a Intel em 1968.',
+    born: '1927, Burlington (Iowa, EUA)',
+    education:
+      'Cresceu em Grinnell, Iowa, estudou no Grinnell College e fez doutorado em física no MIT, concluído em 1953.',
+    beginning:
+      'Foi engenheiro de pesquisa na Philco e, em 1956, entrou no laboratório de semicondutores de William Shockley, na Califórnia.',
+    firstFailure:
+      'No Grinnell College, foi suspenso por um semestre depois de levar um porco de uma fazenda e assá-lo numa festa; a faculdade e o dono chegaram a um acordo.',
+    hardDecision:
+      'Em 1957 saiu do laboratório de Shockley, com outros sete, por divergir do estilo de gestão do chefe, e fundou a Fairchild Semiconductor; em 1968 deixou a Fairchild para criar a Intel com Gordon Moore.',
+    sources: ['noyce'],
+  },
+  {
+    slug: 'gordon-moore',
+    name: 'Gordon Moore',
+    company: 'intel',
+    role: 'Cofundador da Intel',
+    contribution:
+      'Químico; em 1965 observou que o número de componentes de um circuito integrado dobrava a cada ano, base da chamada lei de Moore. Foi CEO da Intel.',
+    born: '1929 (Califórnia, EUA)',
+    education:
+      'Bacharel em química pela Universidade da Califórnia em Berkeley (1950) e doutor em química pelo Caltech (1954).',
+    beginning:
+      'Trabalhou no laboratório de William Shockley, saiu com os "oito traidores" para a Fairchild Semiconductor e chegou a diretor de pesquisa e desenvolvimento.',
+    hardDecision:
+      'Em julho de 1968 deixou a Fairchild com Robert Noyce para fundar a NM Electronics, que virou a Intel.',
+    sources: ['moore', 'intel'],
+  },
+  {
+    slug: 'andy-grove',
+    name: 'Andy Grove',
+    company: 'intel',
+    role: 'Terceiro funcionário e CEO da Intel',
+    contribution:
+      'Engenheiro químico, foi presidente da Intel em 1979, CEO em 1987 e presidente do conselho em 1997.',
+    born: '1936, Hungria',
+    education:
+      'Bacharel em engenharia química pelo City College de Nova York (1960) e doutor na mesma área pela Universidade da Califórnia em Berkeley (1963).',
+    beginning:
+      'Deixou a Hungria aos 20 anos, durante a revolução de 1956, atravessando a fronteira para a Áustria, e chegou aos EUA com pouco dinheiro. Trabalhou na Fairchild Semiconductor antes de seguir Noyce e Moore para a Intel.',
+    hardDecision:
+      'Em 1985, com a demanda por chips de memória em queda por causa da concorrência japonesa a preços baixos, decidiu parar de fabricar memórias DRAM e concentrar a Intel em microprocessadores.',
+    sources: ['grove', 'intel'],
+  },
+  {
+    slug: 'jb-straubel',
+    name: 'JB Straubel',
+    company: 'tesla',
+    role: 'Diretor de tecnologia (CTO) da Tesla',
+    contribution:
+      'Entrou como quinto funcionário em 2004 e, por acordo judicial, é considerado cofundador; liderou o projeto das baterias e da primeira Gigafactory.',
+    born: '1975, Des Moines (Iowa, EUA)',
+    education:
+      'Bacharel em engenharia de sistemas de energia e mestre em engenharia de energia, ambos pela Universidade Stanford.',
+    beginning: 'Foi CTO e cofundador da Volacom antes de entrar na Tesla.',
+    hardDecision:
+      'Em 2017 fundou a Redwood Materials, que recicla baterias de íons de lítio; em julho de 2019 deixou o cargo de CTO da Tesla, após 15 anos, e voltou como conselheiro independente em 2023.',
+    sources: ['straubel'],
+  },
+  {
+    slug: 'shel-kaphan',
+    name: 'Shel Kaphan',
+    company: 'amazon',
+    role: 'Primeiro funcionário da Amazon',
+    contribution:
+      'Trabalhou de 1994 a 1999; escreveu o primeiro site com outro funcionário, o sistema de avaliações, e ajudou a criar o 1-Click.',
+    education: 'Bacharel em matemática pela Universidade da Califórnia em Santa Cruz (1978).',
+    beginning:
+      'Começou como programador em 1975 e passou por empresas do Vale do Silício, como Xerox e Kaleida Labs, antes de conhecer Jeff Bezos.',
+    hardDecision:
+      'Cético sobre o futuro da Amazon e relutante em deixar Santa Cruz, aceitou mudar para Seattle para ser vice-presidente de pesquisa e desenvolvimento. Em 2019 passou a falar publicamente de críticas ao tamanho da empresa; é a opinião dele.',
+    sources: ['kaphan'],
+  },
+  {
+    slug: 'steve-wozniak',
+    name: 'Steve Wozniak',
+    company: 'apple',
+    role: 'Cofundador da Apple',
+    contribution: 'Principal projetista do Apple I e do Apple II.',
+    education:
+      'Estudou no De Anza College e, a partir de 1971, na Universidade da Califórnia em Berkeley.',
+    beginning:
+      'Nos anos 1970 projetou uma "blue box" e passou a desenvolver o computador que virou o Apple I, vendido a partir de 1976 com Steve Jobs.',
+    hardDecision:
+      'Deixou a Apple de forma permanente em 1985 e fundou a CL 9, que lançou em 1987 o primeiro controle remoto universal programável.',
+    sources: ['wozniak'],
+  },
+  {
+    slug: 'sheryl-sandberg',
+    name: 'Sheryl Sandberg',
+    company: 'meta',
+    role: 'Diretora de operações (COO) da Meta de 2008 a 2022',
+    contribution: 'Antes, foi vice-presidente de vendas e operações globais online do Google.',
+    born: '1969, Washington, D.C. (EUA)',
+    education: 'Graduou-se na Universidade Harvard.',
+    beginning:
+      'Foi pesquisadora no Banco Mundial e depois chefe de gabinete de Lawrence Summers no Tesouro dos EUA.',
+    hardDecision: 'Deixou o Google, onde era vice-presidente, para ser COO do Facebook em 2008.',
+    sources: ['sandberg'],
+  },
+  {
+    slug: 'gwynne-shotwell',
+    name: 'Gwynne Shotwell',
+    company: 'spacex',
+    role: 'Presidente e diretora de operações (COO) da SpaceX',
+    contribution: 'Comanda a operação da empresa ao lado de Elon Musk.',
+    born: '1963, Evanston (Illinois, EUA)',
+    education: 'Bacharel em engenharia mecânica e mestre em matemática aplicada pela Northwestern.',
+    beginning:
+      'Começou no programa de treinamento de gestão da Chrysler, mas voltou à universidade para a pós-graduação; em 1988 entrou na Aerospace Corporation, em pesquisa espacial militar.',
+    sources: ['shotwell'],
+  },
+  {
+    slug: 'andy-jassy',
+    name: 'Andy Jassy',
+    company: 'amazon',
+    role: 'CEO da Amazon desde 2021',
+    contribution: 'Fundou e chefiou a Amazon Web Services (AWS) antes de suceder Jeff Bezos.',
+    born: '1968',
+    education:
+      'Graduou-se em governo na Universidade Harvard e fez MBA na Harvard Business School.',
+    beginning: 'Entrou na Amazon em 1997 como gerente de marketing.',
+    hardDecision:
+      'Em 2003 concebeu com Bezos a plataforma de nuvem que virou a AWS, lançada em 2006; chefiou a AWS até assumir como CEO da Amazon, em julho de 2021.',
+    sources: ['jassy'],
+  },
+  {
+    slug: 'sergey-brin',
+    name: 'Sergey Brin',
+    company: 'google',
+    role: 'Cofundador do Google',
+    contribution: 'Criou o Google com Larry Page quando eram doutorandos em Stanford.',
+    born: '1973, Moscou (União Soviética)',
+    education: 'Bacharel pela Universidade de Maryland, em College Park.',
+    beginning:
+      'Nasceu numa família russo-judaica em Moscou e emigrou para os Estados Unidos aos seis anos.',
+    hardDecision:
+      'Deixou a presidência da Alphabet em 2019, mas segue como cofundador, acionista controlador e conselheiro.',
+    sources: ['brin'],
+  },
 ]

@@ -22,6 +22,7 @@ async function fileInfo(file) {
     url: info.url,
     mime: info.mime,
     license: info.extmetadata?.LicenseShortName?.value ?? '',
+    author: (info.extmetadata?.Artist?.value ?? '').replace(/<[^>]*>/g, '').trim(),
   }
 }
 
@@ -41,6 +42,8 @@ for (const [slug, candidates] of Object.entries(TARGETS)) {
         file,
         page: `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(file.replace(/ /g, '_'))}`,
         license: info.license,
+        // CC BY and CC BY-SA require naming the author; public-domain files may have none
+        ...(info.license.startsWith('CC BY') && info.author ? { author: info.author } : {}),
       }
       console.log('ok', slug, file, info.license)
       found = true

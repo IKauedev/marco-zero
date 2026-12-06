@@ -441,7 +441,7 @@ export const EXTRAS: Record<string, CompanyExtra> = {
   intel: {
     story: [
       'A Intel foi constituída em 18 de julho de 1968, em Mountain View (Califórnia), por Gordon Moore, químico, Robert Noyce, físico e coinventor do circuito integrado, e pelo investidor Arthur Rock. Moore e Noyce haviam saído da Fairchild Semiconductor, onde estavam entre os “oito traidores”. A empresa começou com o nome NM Electronics e, antes do fim do mês, virou Intel (“Integrated Electronics”).',
-      'O objetivo dos fundadores era o mercado de memórias, que se previa substituir as memórias de núcleo magnético. O primeiro produto, em 1969, foi uma memória SRAM de 64 bits. Em 1971, a Intel criou o primeiro microprocessador comercial, o 4004, mas só depois do sucesso do PC, nos anos 1980, os microprocessadores viraram o negócio principal. Moore, CEO desde 1975, passou o cargo a Andy Grove em 1987.',
+      'O objetivo dos fundadores era o mercado de memórias, que se previa substituir as memórias de núcleo magnético. O primeiro produto, em 1969, foi uma memória SRAM de 64 bits. Em 1971, a Intel criou o primeiro microprocessador comercial, o 4004, mas só depois do sucesso do PC, nos anos 1980, os microprocessadores viraram o negócio principal. Moore passou o cargo de CEO a Andy Grove em 1987.',
       'Com a campanha Intel Inside, de 1991, a marca virou conhecida do consumidor. Em 2005, a Apple anunciou que passaria a usar processadores x86 da Intel. Nos últimos anos, a empresa enfrentou dificuldades: em dezembro de 2024, o CEO Pat Gelsinger deixou o cargo.',
     ],
     videos: [
@@ -549,5 +549,129 @@ export const EXTRAS: Record<string, CompanyExtra> = {
       ),
     ],
     sources: [],
+  },
+  nintendo: {
+    story: [
+      'A Nintendo foi fundada em 23 de setembro de 1889, em Kyoto, por Fusajiro Yamauchi, para produzir cartas de baralho japonesas, em especial as hanafuda ("cartas de flores"). Para atender a clientes com menos dinheiro, a empresa chegou a fabricar uma linha mais barata, a Tengu, e vendia também em outras cidades, como Osaka.',
+      'Hiroshi Yamauchi, bisneto do fundador, assumiu a presidência em 1949 e a manteve até 2002. Sob sua gestão a empresa abriu capital, passou pelos brinquedos nos anos 1960 e investiu em pesquisa e desenvolvimento. O primeiro console, o Color TV-Game, saiu em 1977; Donkey Kong, de Shigeru Miyamoto, em 1981; e o NES chegou à América do Norte em 1985, com Super Mario Bros.',
+      'Depois vieram o Game Boy (1989), o Wii (2006), o Switch (2017) e o Switch 2 (2025). Nem tudo deu certo: o Virtual Boy, de 1995, foi descontinuado em 1996 com cerca de 770 mil unidades vendidas, o menor número entre os consoles da empresa.',
+    ],
+    videos: [
+      v('mSxVEQV11ck', 'ThatGuyGlen', 'How One Person Started Nintendo in 1889'),
+      v('K3vNe441USo', 'Geek Origins', 'Nintendo: The Playing Card Company That Conquered Gaming'),
+    ],
+  },
+  nokia: {
+    story: [
+      'A Nokia nasceu em 1865, quando o engenheiro de minas Fredrik Idestam abriu uma fábrica de celulose perto de Tampere, na Finlândia, então parte do Império Russo. Em 1871, com o amigo Leo Mechelin, criou a Nokia Ab, nome tirado de um segundo moinho. Em 1967, a Nokia se fundiu com uma fábrica de cabos e outra de borracha, e o grupo passou a atuar em florestas, cabos, borracha e eletrônica.',
+      'Em janeiro de 1992, Jorma Ollila assumiu como CEO, depois de comandar a área de celulares desde 1990 e aconselhar contra vendê-la. Ele decidiu voltar a empresa para as telecomunicações. Em novembro de 1992 chegou o Nokia 1011, o primeiro celular GSM comercial, e em 1998 a Nokia passou a Motorola e virou a marca mais vendida do mundo, posição que manteve por cerca de uma década.',
+      'Nos anos 2000 a participação de mercado caiu. Em 2010, Stephen Elop foi nomeado CEO, e em 2014 a Microsoft comprou a divisão de celulares. A Nokia passou a focar em infraestrutura de redes e licenciamento de patentes; desde 2016, a marca Nokia volta aos celulares por licença à HMD.',
+    ],
+    videos: [
+      v('mYfCnlTwHrI', 'Ruínas Industriais', 'A Ascensão e Queda da Nokia'),
+      v('tbM5SPh7_gs', 'TecMundo', 'A história ATUALIZADA da Nokia – História da Tecnologia'),
+    ],
+  },
+  inditex: {
+    story: [
+      'No começo dos anos 1960, Amancio Ortega trabalhava para um camiseiro de A Coruña, na Galícia, e passou a desenhar roupas. Com a mulher, Rosalía Mera, fazia peças em casa; depois abriu uma pequena fábrica e vendia a clientes, inclusive ao antigo patrão. A primeira loja Zara abriu em 1975, e a empresa foi constituída no ano seguinte.',
+      'No fim dos anos 1970, Ortega contratou o professor José María Castellano para desenvolver a capacidade de computação. Castellano, que virou CEO em 1984, desenhou o sistema que reduziu o tempo entre desenho, produção e loja. A holding Inditex foi criada em 1985, a primeira Zara no exterior abriu em Porto (Portugal), em 1988, e a empresa abriu capital em 2001, na Bolsa de Madri.',
+      'Pablo Isla foi CEO de 2005 a 2022. Em 2011, Ortega deixou a vice-presidência. Hoje a Inditex tem mais de 7.200 lojas em 93 mercados, segundo a Wikipédia, e é apontada como a maior empresa de moda rápida do mundo por receita.',
+    ],
+    videos: [
+      v('2Uqp45OkGU0', 'Rankia', 'La historia de Amancio Ortega e INDITEX: de Cero a Zara'),
+      v('7wMjJeZWTKQ', 'Pablo Ordorica', 'A HISTÓRIA de AMANCIO ORTEGA e o SUCESSO da ZARA'),
+    ],
+    sources: ['ortega'],
+  },
+  moderna: {
+    story: [
+      'A Moderna foi fundada em 2010 por Derrick Rossi, Timothy Springer, Kenneth Chien, Robert Langer e Noubar Afeyan. Em 2011, Stéphane Bancel, que dirigia a francesa bioMérieux, foi nomeado CEO. Entre 2011 e 2017 a empresa levantou US$ 2 bilhões em capital de risco, antes de ter um produto à venda.',
+      'Em 2013, fez parceria com a AstraZeneca e recebeu US$ 25 milhões da Darpa, agência de pesquisa do governo dos EUA, para um programa de vacina de mRNA contra ameaças contagiosas. Em dezembro de 2018, abriu capital na Nasdaq, na maior oferta inicial de uma empresa de biotecnologia até então.',
+      'Em 2020, a vacina contra a Covid-19 (mRNA-1273) recebeu autorização de emergência nos EUA em dezembro; a empresa havia recebido US$ 955 milhões da Operação Warp Speed. Em 2022 veio a aprovação plena do Spikevax. Hoje a Moderna vende também vacinas contra o vírus sincicial respiratório (mResvia) e contra a gripe (Mflusiva).',
+    ],
+    videos: [
+      v(
+        'HT6ukBZe10w',
+        'CNBC Television',
+        'Moderna CEO Stéphane Bancel e Dr. Li sobre vacina contra câncer de pele',
+      ),
+      v('EYR5wE0q06s', 'Morgan Stanley', 'Moderna CEO Stéphane Bancel: Omicron and mRNA Tech'),
+    ],
+  },
+  itau: {
+    story: [
+      'A história do Itaú começa em 30 de dezembro de 1943, com a fundação do Banco Central de Crédito por Alfredo Egydio de Souza Aranha; em 1952 o nome passou a Banco Federal de Crédito. Em 1944, em Itaú de Minas, José Balbino Siqueira, Jorge Dias de Oliva e Joaquim Mário de Souza Meirelles fundaram o Banco Itaú propriamente dito. Os dois se uniram em 1964.',
+      'Seguiram-se aquisições e fusões: em 1966 o Banco Sul Americano do Brasil, e em 1969 o Banco da América, que fez do Itaú América o sétimo maior banco da época, com 274 agências. Em 1973 o nome virou apenas Banco Itaú, com um logotipo parecido com o atual; "itaú", em tupi-guarani, significa pedra escura.',
+      'Em 4 de novembro de 2008, Itaú e Unibanco anunciaram a fusão. O Cade aprovou em 2010, e a marca Unibanco foi extinta aos poucos. O Itaú Unibanco é hoje o maior banco privado do Brasil e o maior conglomerado financeiro do hemisfério sul, segundo a Wikipédia.',
+    ],
+    videos: [
+      v('2PyELsBod4c', 'Curioso Mercado', 'A família Moreira Salles e o Unibanco | Parte 1'),
+      v('_tBsO6mVy94', 'Curioso Mercado', 'A família Setubal e o Itaú | Parte 2'),
+    ],
+  },
+  petrobras: {
+    story: [
+      'Entre as décadas de 1940 e 1960, o petróleo foi um dos temas mais debatidos do país. Um lado defendia abrir o setor à iniciativa privada, nacional e estrangeira; o outro, o monopólio estatal. A campanha "O petróleo é nosso!" mobilizou a população e, em 3 de outubro de 1953, a Lei nº 2.004, sancionada por Getúlio Vargas, criou a Petrobras e o monopólio.',
+      'Nos primeiros anos, a empresa se frustrou com descobertas que pareciam promissoras, como a de Nova Olinda do Norte, em 1955. O Relatório Link, de 1960, concluiu que a busca na Amazônia tinha poucas perspectivas e sugeriu concentrar as pesquisas no litoral. A Refinaria de Duque de Caxias foi inaugurada em 1961, e subsidiárias como a Petroquisa (1967) e a BR Distribuidora (1971) vieram depois.',
+      'O monopólio acabou com a Lei nº 9.478, de 1997. Em 2007, a empresa anunciou a descoberta de Tupi, na Bacia de Santos, e em 2010 fez a maior capitalização em bolsa da história até então, de US$ 72,8 bilhões. Em dezembro de 2017, o pré-sal respondeu por 50,7% do petróleo e gás extraídos no país, segundo a ANP.',
+    ],
+    videos: [
+      v('JZ7RLOeS2fk', 'Meteoro Brasil', 'A HISTÓRIA DA PETROBRAS'),
+      v(
+        'Wg_2FWQc62Q',
+        'Petrobras',
+        'Petrobras 60 anos | Episódio 1: Trabalhar e aprender ao mesmo tempo',
+      ),
+    ],
+  },
+  gol: {
+    story: [
+      'A Gol foi fundada em 1º de agosto de 2000, como GOL Transportes Aéreos Ltda., e recebeu a autorização do Departamento de Aviação Civil em 8 de dezembro daquele ano. A estreia ao público foi em 5 de janeiro de 2001, num evento em São Paulo com o presidente Constantino de Oliveira Júnior, e o primeiro voo comercial saiu de Brasília para Congonhas em 15 de janeiro.',
+      'Em 2004, a empresa iniciou os voos internacionais, para Buenos Aires, e depois Santiago (2006) e Lima (2007). Em 29 de setembro de 2006, um Boeing 737 da Gol colidiu com um Embraer Legacy 600; 2007 foi o único ano em que a companhia fechou no vermelho, por causa da crise do setor e do acidente. Em março de 2007, comprou a marca Varig, falida, por cerca de US$ 275 milhões.',
+      'Em 25 de janeiro de 2024, pediu recuperação judicial nos EUA, pelo Chapter 11, num tribunal de Nova York. A saída do processo foi concluída em junho de 2025, e hoje a Gol integra o grupo Abra, ao lado da avianca e da Sky Airline, segundo a Wikipédia.',
+    ],
+    videos: [
+      v(
+        'fvTElW42qWA',
+        'Passo a Passo Empreendedor',
+        'A ASCENSÃO DA GOL LINHAS AÉREAS - COMO FOI A CRIAÇÃO DA GOL?',
+      ),
+      v('9KzNjnFxR3A', 'Coisas de Piloto', 'GOL 20 ANOS - A HISTÓRIA QUE POUCOS CONHECEM!'),
+    ],
+  },
+  renner: {
+    story: [
+      'A família Renner morava em São Sebastião do Caí e, em Porto Alegre, Antônio Jacob Renner abriu uma fábrica no bairro Navegantes, que produzia capas de lã para homens. O grupo diversificou e plantou linho, matéria-prima de roupas masculinas, o que inspirou o primeiro conceito da empresa: "Renner, a boa roupa, ponto a ponto". Em 1922 abriu o primeiro posto de venda da fábrica.',
+      'As lojas evoluíram para o formato de loja de departamentos, e em 1945 foi inaugurada a Loja Otávio Rocha. Em 1965, o Grupo A.J. Renner decidiu separar suas empresas e criou a companhia Lojas Renner, que abriu capital em 1967. Em 1990, passou por uma reestruturação e virou uma loja de departamentos especializada em moda; entre 1991 e 1998 passou de oito para 21 lojas.',
+      'Em 1998 a J.C. Penney Brazil adquiriu o controle, e em 2005 vendeu a participação por meio de oferta pública na bolsa brasileira. Em 2017 abriu a primeira operação no exterior, no Uruguai. Hoje, segundo a Wikipédia, tem mais de 700 lojas, contando as marcas Camicado, Youcom e Ashua.',
+    ],
+    videos: [
+      v(
+        'd6Ycm9KW8L4',
+        'Curioso Mercado',
+        'Do Império Industrial às Lojas Renner — O Legado de A.J. Renner',
+      ),
+      v('nRDau6S_wsw', 'Passo a Passo Empreendedor', 'A HISTÓRIA DAS LOJAS RENNER'),
+    ],
+  },
+  hotmart: {
+    story: [
+      'A ideia da Hotmart surgiu em 2007, quando João Pedro Resende escreveu um ebook e procurou a melhor alternativa para divulgá-lo. Ele se associou a Mateus Bicalho e, juntos, criaram a plataforma, que em 2010 ganhou impulso financeiro ao vencer um concurso de startups.',
+      'O modelo se baseia na venda de produtos digitais, como cursos online, ebooks, audiolivros e podcasts, numa rede de afiliados. A plataforma tem quatro tipos de cliente: produtor, coprodutor, afiliado e comprador, e permite começar até como afiliado, sem investir dinheiro, segundo a Wikipédia.',
+      'Começou no Brasil e depois chegou a Colômbia, Espanha, México, Países Baixos, Estados Unidos, França e Reino Unido. Em 2020 comprou a Teachable e, em 2021, segundo a fonte, passava de 26 milhões de usuários.',
+    ],
+    videos: [
+      v(
+        'Z7unlYoP6TI',
+        'Hotmart',
+        'JOÃO PEDRO RESENDE: A história e as Reflexões do FUNDADOR e CEO da HOTMART',
+      ),
+      v(
+        'DnlZiEG3_Hg',
+        'Hotmart',
+        'Neil Patel - entrevista com João Pedro Resende (cofundador e CEO da Hotmart)',
+      ),
+    ],
   },
 }

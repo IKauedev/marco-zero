@@ -208,7 +208,15 @@ export const GLOBAL: CompanyBase[] = [
       text: 'A Amazon lança o site brasileiro, inicialmente com livros, em dezembro.',
       sources: ['amazon'],
     },
-    collections: ['garagem'],
+    failures: [
+      {
+        year: 2015,
+        title: 'Fire Phone',
+        text: 'O smartphone com tela 3D foi vendido por US$ 199 (32 GB) com contrato nos EUA. Seis semanas depois, o preço caiu para US$ 0,99, e a Amazon anunciou uma baixa contábil de US$ 170 milhões. A produção parou em agosto de 2015. A Amazon não divulga vendas; analistas o consideram um fracasso comercial.',
+        sources: ['firephone'],
+      },
+    ],
+    collections: ['garagem', 'o-que-deu-errado'],
     sources: ['amazon', 'bezos', 'irAmazon'],
   },
   {
@@ -341,7 +349,15 @@ export const GLOBAL: CompanyBase[] = [
       sources: ['irApple'],
     },
     employees: { n: 161000, year: 2023 },
-    collections: ['garagem', 'saida-forcada', 'quase-faliram'],
+    failures: [
+      {
+        year: 1998,
+        title: 'Newton',
+        text: 'O assistente pessoal da Apple vendeu bem menos que o esperado e foi descontinuado em 1998, por determinação de Steve Jobs, mesmo depois de melhorias. Segundo John Sculley, a empresa investiu cerca de US$ 100 milhões no projeto.',
+        sources: ['newton'],
+      },
+    ],
+    collections: ['garagem', 'saida-forcada', 'quase-faliram', 'o-que-deu-errado'],
     sources: ['apple', 'jobs', 'cook', 'irApple'],
   },
   {
@@ -414,7 +430,15 @@ export const GLOBAL: CompanyBase[] = [
       sources: ['irAlphabet'],
     },
     employees: { n: 182502, year: 2023 },
-    collections: ['garagem'],
+    failures: [
+      {
+        year: 2019,
+        title: 'Google+',
+        text: 'A rede social, lançada em 2011, teve 90 milhões de usuários no fim daquele ano. Em 2014 o New York Times a comparou a uma cidade fantasma, observando que quase metade dos "usuários ativos mensais" declarados não visitava o site. A API foi encerrada em 7 de março de 2019, e a rede, em 2 de abril, por baixo engajamento e falhas de projeto de software que podiam expor dados de usuários.',
+        sources: ['googleplus'],
+      },
+    ],
+    collections: ['garagem', 'o-que-deu-errado'],
     sources: ['google', 'alphabet', 'page', 'irAlphabet'],
   },
   {
@@ -559,7 +583,15 @@ export const GLOBAL: CompanyBase[] = [
       sources: ['irMicrosoft'],
     },
     employees: { n: 228000, year: 2023 },
-    collections: [],
+    failures: [
+      {
+        year: 2011,
+        title: 'Zune',
+        text: 'A linha de tocadores de música e serviços, lançada em novembro de 2006, vendeu pouco mais de 2 milhões de aparelhos até maio de 2008. A Microsoft anunciou o fim do hardware em outubro de 2011 e encerrou a marca em junho de 2012.',
+        sources: ['zune'],
+      },
+    ],
+    collections: ['o-que-deu-errado'],
     sources: ['microsoft', 'gates', 'dos', 'msAntitrust', 'irMicrosoft'],
   },
   {
@@ -625,7 +657,15 @@ export const GLOBAL: CompanyBase[] = [
     },
     employees: { n: 13000, year: 2023 },
     brazil: { year: 2011, text: 'A Netflix chega ao Brasil em setembro.', sources: ['netflix'] },
-    collections: [],
+    failures: [
+      {
+        year: 2011,
+        title: 'Qwikster',
+        text: 'Netflix anunciou que separaria o aluguel de DVDs numa subsidiária independente, a Qwikster, apartando-o do streaming. Clientes reagiram mal, vendo a mudança como aumento de preço e quebra de lealdade. A empresa pediu desculpas e, em outubro de 2011, anunciou que manteria o DVD sob o nome Netflix.',
+        sources: ['qwikster'],
+      },
+    ],
+    collections: ['comecaram-em-outro-negocio', 'o-que-deu-errado'],
     sources: ['netflix', 'hastings', 'qwikster', 'irNetflix'],
   },
   {
@@ -1012,7 +1052,7 @@ export const GLOBAL: CompanyBase[] = [
       sources: ['secNike'],
     },
     employees: { n: 83700, year: 2024 },
-    collections: ['garagem'],
+    collections: ['garagem', 'comecaram-em-outro-negocio'],
     sources: ['nike', 'secNike'],
   },
   {
@@ -1111,7 +1151,7 @@ export const GLOBAL: CompanyBase[] = [
     coord: [37.39, -122.08],
     founded: 1968,
     founders: 'Robert Noyce, Gordon Moore e Arthur Rock (investidor)',
-    leader: 'Gordon Moore (CEO desde 1975); Andy Grove (CEO a partir de 1987)',
+    leader: 'Gordon Moore (CEO até 1987); Andy Grove (CEO a partir de 1987)',
     summary:
       'Dois ex-Fairchild que apostaram em memórias de chips e criaram o primeiro microprocessador comercial.',
     intro:
@@ -1188,7 +1228,15 @@ export const GLOBAL: CompanyBase[] = [
       ],
       sources: ['secIntel'],
     },
-    collections: [],
+    failures: [
+      {
+        year: 1994,
+        title: 'Defeito de divisão do Pentium (FDIV)',
+        text: 'Um erro raro na divisão de números de ponto flutuante nos primeiros Pentium. Estimou-se que 1 em 9 bilhões de divisões aleatórias daria resultado impreciso, mas a Intel foi criticada por ter sabido do problema desde junho de 1994 sem avisar. Em dezembro de 1994 recolheu os chips, o primeiro recall completo de um processador, com custo de US$ 475 milhões antes dos impostos.',
+        sources: ['fdiv'],
+      },
+    ],
+    collections: ['o-que-deu-errado'],
     sources: ['intel', 'secIntel'],
   },
   {
@@ -1330,5 +1378,272 @@ export const GLOBAL: CompanyBase[] = [
     ],
     collections: [],
     sources: ['stripe'],
+  },
+  {
+    slug: 'nintendo',
+    name: 'Nintendo',
+    short: 'Ni',
+    sector: 'Jogos eletrônicos',
+    country: 'Japão',
+    city: 'Kyoto',
+    coord: [35.01, 135.77],
+    founded: 1889,
+    ipo: 1962,
+    ipoNote: 'Listagem nas bolsas de Osaka e de Kyoto (segunda seção).',
+    founders: 'Fusajiro Yamauchi',
+    leader: 'Hiroshi Yamauchi foi presidente de 1949 a 2002',
+    summary: 'De fabricante de cartas de baralho japonesas, em 1889, a gigante dos videogames.',
+    intro:
+      'A Nintendo foi fundada em 23 de setembro de 1889, em Kyoto, para produzir cartas hanafuda. Passou por vários negócios e, a partir dos anos 1970, virou uma das maiores empresas de videogames.',
+    milestones: [
+      {
+        year: 1889,
+        text: 'Fusajiro Yamauchi funda a Nintendo Koppai, em Kyoto, para produzir e vender cartas de baralho japonesas, sobretudo hanafuda.',
+        type: 'founding',
+        sources: ['nintendo'],
+      },
+      {
+        year: 1949,
+        text: 'Hiroshi Yamauchi, bisneto do fundador, assume a presidência e permanece no cargo até 2002.',
+        type: 'turning',
+        sources: ['yamauchi'],
+      },
+      {
+        year: 1962,
+        text: 'A empresa abre capital, com ações listadas nas bolsas de Osaka e de Kyoto.',
+        type: 'ipo',
+        sources: ['nintendo'],
+      },
+      {
+        year: 1977,
+        text: 'Lança o primeiro console, o Color TV-Game, no Japão.',
+        type: 'product',
+        sources: ['nintendo'],
+      },
+      {
+        year: 1981,
+        text: 'Donkey Kong, desenhado por Shigeru Miyamoto, chega aos fliperamas.',
+        type: 'product',
+        sources: ['nintendo'],
+      },
+      {
+        year: 1985,
+        text: 'O Nintendo Entertainment System chega à América do Norte junto com Super Mario Bros., depois da crise do mercado americano de videogames em 1983.',
+        type: 'turning',
+        sources: ['nintendo'],
+      },
+      {
+        year: 1995,
+        text: 'O Virtual Boy é descontinuado no Japão, em dezembro, depois de vendas muito abaixo do previsto.',
+        type: 'crisis',
+        sources: ['virtualboy'],
+      },
+    ],
+    lessons: [
+      'Reinventar o negócio muitas vezes ao longo de mais de um século',
+      'Criar jogos e hardware juntos, com personagens próprios',
+      'Aceitar que nem todo produto dá certo',
+    ],
+    failures: [
+      {
+        year: 1995,
+        title: 'Virtual Boy',
+        text: 'Console de mesa com imagem em vermelho e preto e efeito 3D, vendido a US$ 179,95. A Nintendo previa 3 milhões de aparelhos; vendeu cerca de 770 mil e encerrou a produção e o desenvolvimento de jogos em 1996, com apenas 22 títulos lançados.',
+        sources: ['virtualboy'],
+      },
+    ],
+    collections: ['centenarias', 'comecaram-em-outro-negocio', 'o-que-deu-errado'],
+    sources: ['nintendo', 'yamauchi', 'virtualboy'],
+  },
+  {
+    slug: 'nokia',
+    name: 'Nokia',
+    short: 'No',
+    sector: 'Telecomunicações',
+    country: 'Finlândia',
+    city: 'Tampere',
+    coord: [61.5, 23.76],
+    founded: 1865,
+    founders: 'Fredrik Idestam',
+    leader: 'Jorma Ollila foi CEO de 1992 a 2006',
+    summary:
+      'Uma fábrica de celulose de 1865 que chegou a ser a maior fabricante de celulares do mundo.',
+    intro:
+      'A Nokia nasceu em 1865, quando o engenheiro de minas Fredrik Idestam abriu uma fábrica de celulose perto de Tampere, na Finlândia. Passou por borracha e cabos antes de se concentrar em telecomunicações.',
+    milestones: [
+      {
+        year: 1865,
+        text: 'Fredrik Idestam abre uma fábrica de celulose às margens das corredeiras de Tammerkoski, perto de Tampere.',
+        type: 'founding',
+        sources: ['nokia'],
+      },
+      {
+        year: 1967,
+        text: 'Nokia, Kaapelitehdas e Finnish Rubber Works se fundem; o grupo passa a atuar em florestas, cabos, borracha e eletrônica.',
+        type: 'expansion',
+        sources: ['nokia'],
+      },
+      {
+        year: 1992,
+        text: 'Jorma Ollila assume como CEO e transforma a Nokia numa empresa voltada às telecomunicações; em novembro, chega o Nokia 1011, o primeiro celular GSM comercial.',
+        type: 'turning',
+        sources: ['nokia', 'ollila'],
+      },
+      {
+        year: 1998,
+        text: 'A Nokia passa a Motorola e se torna a marca de celulares mais vendida do mundo.',
+        type: 'turning',
+        sources: ['nokia'],
+      },
+      {
+        year: 2010,
+        text: 'Stephen Elop, vindo da Microsoft, substitui Olli-Pekka Kallasvuo como CEO, o primeiro executivo não finlandês da história da empresa.',
+        type: 'turning',
+        sources: ['nokia'],
+      },
+      {
+        year: 2014,
+        text: 'A Microsoft compra a divisão de celulares da Nokia, que passa a focar em infraestrutura de redes.',
+        type: 'crisis',
+        sources: ['nokia'],
+      },
+    ],
+    lessons: [
+      'Mudar de ramo várias vezes em 150 anos',
+      'Liderar um mercado não garante o próximo ciclo',
+      'Vender uma divisão e se concentrar no que sobra',
+    ],
+    collections: ['centenarias', 'comecaram-em-outro-negocio'],
+    sources: ['nokia', 'ollila'],
+  },
+  {
+    slug: 'inditex',
+    name: 'Inditex (Zara)',
+    short: 'In',
+    sector: 'Moda',
+    country: 'Espanha',
+    city: 'Arteixo (Galícia)',
+    coord: [43.3, -8.51],
+    founded: 1975,
+    ipo: 2001,
+    founders: 'Amancio Ortega e Rosalía Mera',
+    leader: 'Amancio Ortega (fundador); Pablo Isla foi CEO de 2005 a 2022',
+    summary: 'Da confecção em casa, na Galícia, à maior varejista de moda do mundo.',
+    intro:
+      'Amancio Ortega começou a fazer roupas no início dos anos 1960 com a mulher, Rosalía Mera. A primeira loja Zara abriu em 1975, e a holding Inditex foi criada em 1985.',
+    milestones: [
+      {
+        year: 1975,
+        text: 'Amancio Ortega e Rosalía Mera abrem a primeira loja Zara, com roupas da moda a preços baixos.',
+        type: 'founding',
+        sources: ['inditex'],
+      },
+      {
+        year: 1985,
+        text: 'Nasce a Inditex, holding da Zara e de suas fábricas; o sistema de projeto e distribuição criado por José María Castellano, CEO desde 1984, reduz o tempo entre desenho e loja.',
+        type: 'turning',
+        sources: ['inditex'],
+      },
+      {
+        year: 1988,
+        text: 'Abre a primeira Zara fora da Espanha, em Porto, Portugal.',
+        type: 'expansion',
+        sources: ['inditex'],
+      },
+      {
+        year: 2001,
+        text: 'Abertura de capital na Bolsa de Madri: 26% da empresa são vendidos ao público, com valor de mercado de 9 bilhões de euros.',
+        type: 'ipo',
+        sources: ['inditex'],
+      },
+      {
+        year: 2005,
+        text: 'Pablo Isla assume como CEO no lugar de José María Castellano.',
+        type: 'turning',
+        sources: ['inditex', 'isla'],
+      },
+      {
+        year: 2011,
+        text: 'Ortega deixa a vice-presidência, e Isla passa a cuidar do dia a dia da empresa.',
+        type: 'turning',
+        sources: ['inditex'],
+      },
+    ],
+    lessons: [
+      'Ciclo curto entre desenho, produção e loja',
+      'Controlar parte da fábrica para reagir à demanda',
+      'Fundador que se afasta do dia a dia e passa o comando',
+    ],
+    caution: [
+      {
+        title: 'Acusação sobre fornecedora na China',
+        text: 'Uyghur Rights Monitor, Sheffield Hallam University e Uyghur Center for Democracy and Human Rights acusaram a empresa de usar trabalho forçado de uigures por meio da fornecedora chinesa Beijing Guanghua Textile Group. É uma acusação feita por essas organizações; a fonte não traz a posição da empresa, que está nos comunicados oficiais dela.',
+        sources: ['inditex'],
+      },
+    ],
+    collections: [],
+    sources: ['inditex', 'isla'],
+  },
+  {
+    slug: 'moderna',
+    name: 'Moderna',
+    short: 'Mo',
+    sector: 'Saúde e biotecnologia',
+    country: 'Estados Unidos',
+    city: 'Cambridge (Massachusetts)',
+    coord: [42.37, -71.11],
+    founded: 2010,
+    ipo: 2018,
+    founders: 'Derrick Rossi, Timothy Springer, Kenneth Chien, Robert Langer e Noubar Afeyan',
+    leader: 'Stéphane Bancel (CEO desde 2011)',
+    summary: 'Uma empresa de RNA mensageiro que ficou conhecida pela vacina contra a Covid-19.',
+    intro:
+      'A Moderna foi fundada em 2010, em Cambridge (Massachusetts), para desenvolver terapias e vacinas com RNA mensageiro (mRNA). O nome vem de “modified”, “RNA” e “modern”.',
+    milestones: [
+      {
+        year: 2010,
+        text: 'Fundação por Derrick Rossi, Timothy Springer, Kenneth Chien, Robert Langer e Noubar Afeyan, com o nome ModeRNA Therapeutics.',
+        type: 'founding',
+        sources: ['moderna'],
+      },
+      {
+        year: 2011,
+        text: 'Stéphane Bancel, ex-CEO da bioMérieux, é nomeado CEO; entre 2011 e 2017 a empresa levanta US$ 2 bilhões em capital de risco.',
+        type: 'turning',
+        sources: ['moderna', 'bancel'],
+      },
+      {
+        year: 2018,
+        text: 'Abre capital na Nasdaq com a maior oferta inicial de uma empresa de biotecnologia até então: US$ 621 milhões, com valor de mercado de US$ 7,5 bilhões.',
+        type: 'ipo',
+        sources: ['moderna'],
+      },
+      {
+        year: 2020,
+        text: 'A FDA autoriza testes clínicos da vacina contra a Covid-19 em março e, em dezembro, concede autorização de emergência ao mRNA-1273; a empresa recebeu US$ 955 milhões da Operação Warp Speed para acelerar o desenvolvimento.',
+        type: 'product',
+        sources: ['moderna'],
+      },
+      {
+        year: 2024,
+        text: 'A FDA aprova o mResvia, vacina de mRNA contra o vírus sincicial respiratório para maiores de 60 anos.',
+        type: 'product',
+        sources: ['moderna'],
+      },
+    ],
+    lessons: [
+      'Apostar numa plataforma tecnológica em vez de um único remédio',
+      'Anos de pesquisa antes do primeiro produto',
+      'Parceria com o governo para acelerar o desenvolvimento',
+    ],
+    caution: [
+      {
+        title: 'Disputas de patente',
+        text: 'Moderna, Pfizer e BioNTech respondem a ações em vários países sobre se a vacina da Pfizer e BioNTech viola patentes da tecnologia de mRNA da Moderna. A fonte descreve os processos como em andamento; acompanhe a decisão dos tribunais.',
+        sources: ['moderna'],
+      },
+    ],
+    collections: [],
+    sources: ['moderna', 'bancel'],
   },
 ]

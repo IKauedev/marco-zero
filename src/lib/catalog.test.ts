@@ -32,6 +32,7 @@ test('every cited source exists and uses https', () => {
       ...e.sources,
       ...e.milestones.flatMap((m) => m.sources),
       ...(e.caution ?? []).flatMap((a) => a.sources),
+      ...(e.failures ?? []).flatMap((a) => a.sources),
       ...(e.series?.sources ?? []),
       ...(e.brazil?.sources ?? []),
     ]),
@@ -73,7 +74,10 @@ test('profiles and collections point to existing items', () => {
       COMPANIES.some((e) => e.slug === p.company),
       p.slug,
     )
-  for (const c of COLLECTIONS) assert.ok(companiesOfCollection(c.slug).length > 0, c.slug)
+  for (const c of COLLECTIONS) {
+    assert.ok(companiesOfCollection(c.slug).length + (c.people ?? []).length > 0, c.slug)
+    for (const s of c.people ?? []) assert.ok(personBySlug(s), `${c.slug} -> ${s}`)
+  }
   for (const slug of Object.keys(CREDITS)) {
     assert.ok(
       COMPANIES.some((e) => e.slug === slug),

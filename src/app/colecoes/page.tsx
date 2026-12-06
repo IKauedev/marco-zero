@@ -1,12 +1,12 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { COLLECTIONS } from '@/data/collections'
-import { companiesOfCollection } from '@/lib/catalog'
+import { companiesOfCollection, peopleOfCollection } from '@/lib/catalog'
 
 export const metadata: Metadata = {
   title: 'Coleções',
   description:
-    'Histórias agrupadas por tema: unicórnios brasileiros, origens improvisadas, saídas forçadas e quase-falências.',
+    'Histórias agrupadas por tema: unicórnios brasileiros, origens improvisadas, fracassos, empresas centenárias, fundadores imigrantes e mulheres que lideraram.',
 }
 
 export default function Page() {
@@ -28,7 +28,10 @@ export default function Page() {
               <h3 className="d">{c.name}</h3>
               <p>{c.description}</p>
               <p>
-                <strong>{companiesOfCollection(c.slug).length} histórias →</strong>
+                <strong>
+                  {companiesOfCollection(c.slug).length + peopleOfCollection(c.slug).length}{' '}
+                  histórias →
+                </strong>
               </p>
             </Link>
           ))}

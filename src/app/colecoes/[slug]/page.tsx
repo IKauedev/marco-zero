@@ -2,8 +2,9 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { COLLECTIONS } from '@/data/collections'
-import { collectionBySlug, companiesOfCollection } from '@/lib/catalog'
+import { collectionBySlug, companiesOfCollection, peopleOfCollection } from '@/lib/catalog'
 import { CompanyCard } from '@/components/Cards'
+import { PersonPhoto } from '@/components/PersonPhoto'
 
 export const dynamicParams = false
 export function generateStaticParams() {
@@ -22,6 +23,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const c = collectionBySlug((await params).slug)
   if (!c) notFound()
   const list = companiesOfCollection(c.slug)
+  const people = peopleOfCollection(c.slug)
   return (
     <>
       <div className="pagehead">
@@ -40,6 +42,24 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
             <CompanyCard key={e.slug} e={e} />
           ))}
         </div>
+        {people.length > 0 && (
+          <div className="wrap">
+            <ul className="people-list">
+              {people.map((p) => (
+                <li key={p.slug} className="person-row">
+                  <PersonPhoto slug={p.slug} name={p.name} size="sm" />
+                  <span>
+                    <Link href={`/pessoas/${p.slug}/`}>
+                      <strong>{p.name}</strong>
+                    </Link>
+                    , {p.role}. {p.born ? `Nasceu em ${p.born}. ` : ''}
+                    {p.contribution}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </section>
     </>
   )

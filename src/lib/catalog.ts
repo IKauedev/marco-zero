@@ -26,6 +26,8 @@ export const peopleOfCompany = (slug: string): Person[] => PEOPLE.filter((p) => 
 export const collectionBySlug = (slug: string) => COLLECTIONS.find((c) => c.slug === slug)
 export const companiesOfCollection = (slug: string) =>
   COMPANIES.filter((e) => e.collections.includes(slug))
+export const peopleOfCollection = (slug: string): Person[] =>
+  (collectionBySlug(slug)?.people ?? []).flatMap((s) => personBySlug(s) ?? [])
 
 export const decade = (year: number) => `${Math.floor(year / 10) * 10}s`
 
@@ -47,6 +49,7 @@ export function usedSources(): string[] {
     e.sources.forEach((f) => ids.add(f))
     e.milestones.forEach((m) => m.sources.forEach((f) => ids.add(f)))
     e.caution?.forEach((a) => a.sources.forEach((f) => ids.add(f)))
+    e.failures?.forEach((a) => a.sources.forEach((f) => ids.add(f)))
     e.series?.sources.forEach((f) => ids.add(f))
     e.brazil?.sources.forEach((f) => ids.add(f))
   }
