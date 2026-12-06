@@ -1,0 +1,422 @@
+{
+  "elon-musk": {
+    "file": "Elon_Musk_-_54820081119_(3x4_cropped,_Rule_of_thirds).jpg",
+    "ext": "jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Elon_Musk_-_54820081119_(3x4_cropped%2C_Rule_of_thirds).jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Gage Skidmore"
+  },
+  "david-velez": {
+    "file": "SAM_5134_(cropped).jpg",
+    "ext": "jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:SAM_5134_(cropped).jpg",
+    "license": "CC BY 2.0",
+    "author": "Web Summit Rio from Rio de Janeiro, Brazil"
+  },
+  "jeff-bezos": {
+    "file": "260202-D-PM193-2205_SECWAR_Arsenal_of_Freedom_Tour_-_Florida_(3x4_cropped_on_Bezos_and_rotated).jpg",
+    "ext": "jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:260202-D-PM193-2205_SECWAR_Arsenal_of_Freedom_Tour_-_Florida_(3x4_cropped_on_Bezos_and_rotated).jpg",
+    "license": "Public domain",
+    "author": "SECWAR"
+  },
+  "jensen-huang": {
+    "file": "Jensen_Huang_Stanford_2026-04-30_010_(cropped).jpg",
+    "ext": "jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Jensen_Huang_Stanford_2026-04-30_010_(cropped).jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Anderseidesvik"
+  },
+  "marcos-galperin": {
+    "file": "GalperinandMilei_(cropped).jpg",
+    "ext": "jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:GalperinandMilei_(cropped).jpg",
+    "license": "CC BY 4.0",
+    "author": "[argentina.gob.ar Gobierno argentino]"
+  },
+  "steve-jobs": {
+    "file": "Steve_Jobs_Headshot_2010_(cropped_6).jpg",
+    "ext": "jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Steve_Jobs_Headshot_2010_(cropped_6).jpg",
+    "license": "CC BY-SA 3.0",
+    "author": "Matthew Yohe"
+  },
+  "larry-page": {
+    "file": "Larry_Page_in_the_European_Parliament,_17.06.2009_(cropped_2).jpg",
+    "ext": "jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Larry_Page_in_the_European_Parliament%2C_17.06.2009_(cropped_2).jpg",
+    "license": "CC BY-SA 3.0",
+    "author": "Stansfield PL"
+  },
+  "mark-zuckerberg": {
+    "file": "P20260929DT-1655_(55561811540)_(cropped_2).jpg",
+    "ext": "jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:P20260929DT-1655_(55561811540)_(cropped_2).jpg",
+    "license": "Public domain",
+    "author": "The White House"
+  },
+  "bill-gates": {
+    "file": "Bill_Gates_at_the_European_Commission_-_P067383-987995_(cropped)_5.jpg",
+    "ext": "jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Bill_Gates_at_the_European_Commission_-_P067383-987995_(cropped)_5.jpg",
+    "license": "CC BY 4.0",
+    "author": "Bogdan Hoyaux / European Union"
+  },
+  "reed-hastings": {
+    "file": "Re_publica_2015_-_Tag_1_(17381870955)_(cropped).jpg",
+    "ext": "jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Re_publica_2015_-_Tag_1_(17381870955)_(cropped).jpg",
+    "license": "CC BY-SA 2.0",
+    "author": "re:publica from Germany"
+  },
+  "daniel-ek": {
+    "file": "Daniel_Ek_EC_2025_(cropped).jpg",
+    "ext": "jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Daniel_Ek_EC_2025_(cropped).jpg",
+    "license": "CC BY 4.0",
+    "author": "Lukasz Kobus/European Commission"
+  },
+  "brian-chesky": {
+    "file": "Brian_Chesky_2025.jpg",
+    "ext": "jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Brian_Chesky_2025.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Celeste Sloman"
+  },
+  "travis-kalanick": {
+    "file": "Travis_Kalanick_(55420304872)_(cropped).jpg",
+    "ext": "jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Travis_Kalanick_(55420304872)_(cropped).jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Gage Skidmore"
+  },
+  "sam-altman": {
+    "file": "Meeting_with_Masayoshi_Son_and_Sam_Altman_(February_3,_2025)_(3x4_cropped_on_Altman).jpg",
+    "ext": "jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Meeting_with_Masayoshi_Son_and_Sam_Altman_(February_3%2C_2025)_(3x4_cropped_on_Altman).jpg",
+    "license": "CC BY 4.0",
+    "author": "首相官邸ホームページ / Office of the Prime Minister of Japan Official Website"
+  },
+  "luiza-trajano": {
+    "file": "Magazine_Luiza_Luiza_Helena_Trajano_(51387211323).jpg",
+    "ext": "jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Magazine_Luiza_Luiza_Helena_Trajano_(51387211323).jpg",
+    "license": "CC BY 2.0",
+    "author": "Magazine Luiza - Magalu"
+  },
+  "jorge-paulo-lemann": {
+    "file": "Jorge_Paulo_Lemann_em_fevereiro_de_2012.png",
+    "ext": "png",
+    "page": "https://commons.wikimedia.org/wiki/File:Jorge_Paulo_Lemann_em_fevereiro_de_2012.png",
+    "license": "CC BY 3.0",
+    "author": "Fundação Estudar"
+  },
+  "ozires-silva": {
+    "file": "Ozires_Silva.jpg",
+    "ext": "jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Ozires_Silva.jpg",
+    "license": "CC BY 3.0 br",
+    "author": "José Cruz/ABr"
+  },
+  "gwynne-shotwell": {
+    "file": "Gwynne_Shotwell_at_2018_Commercial_Crew_announcement.jpg",
+    "ext": "jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Gwynne_Shotwell_at_2018_Commercial_Crew_announcement.jpg",
+    "license": "Public domain",
+    "author": "Bill Ingalls"
+  },
+  "martin-eberhard": {
+    "file": "Martin_Eberhard_(cropped).jpg",
+    "ext": "jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Martin_Eberhard_(cropped).jpg",
+    "license": "CC BY-SA 2.0",
+    "author": "Nicki Dugan"
+  },
+  "jb-straubel": {
+    "file": "The_2012_Fast_500_and_VC_of_the_Year_Awards.jpg",
+    "ext": "jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:The_2012_Fast_500_and_VC_of_the_Year_Awards.jpg",
+    "license": "CC BY 2.0",
+    "author": "Steve Jurvetson"
+  },
+  "andy-jassy": {
+    "file": "Andy_Jassy.jpg",
+    "ext": "jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Andy_Jassy.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Lisi Mezistrano Wolf"
+  },
+  "chris-malachowsky": {
+    "file": "Chris_Malachowsky_(54986972670).jpg",
+    "ext": "jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Chris_Malachowsky_(54986972670).jpg",
+    "license": "CC BY 4.0",
+    "author": "Maryland GovPics"
+  },
+  "steve-wozniak": {
+    "file": "Steve_Wozniak_by_Gage_Skidmore_3_(cropped).jpg",
+    "ext": "jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Steve_Wozniak_by_Gage_Skidmore_3_(cropped).jpg",
+    "license": "CC BY-SA 3.0",
+    "author": "Gage Skidmore"
+  },
+  "sergey-brin": {
+    "file": "Sergey_Brin_DC_Summit_2026_(cropped).jpg",
+    "ext": "jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Sergey_Brin_DC_Summit_2026_(cropped).jpg",
+    "license": "Public domain",
+    "author": "The White House"
+  },
+  "eric-schmidt": {
+    "file": "Eric_Schmidt_at_the_37th_G8_Summit_in_Deauville_037_(cropped).jpg",
+    "ext": "jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Eric_Schmidt_at_the_37th_G8_Summit_in_Deauville_037_(cropped).jpg",
+    "license": "CC BY 3.0",
+    "author": "Guillaume Paumier"
+  },
+  "sundar-pichai": {
+    "file": "Sundar_Pichai_-_2023_(cropped).jpg",
+    "ext": "jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Sundar_Pichai_-_2023_(cropped).jpg",
+    "license": "CC BY 4.0",
+    "author": "Photographer: Lukasz Kobus (European Commission)"
+  },
+  "susan-wojcicki": {
+    "file": "Susan_Wojcicki_at_TechCrunch_Disrupt_SF_2013_(cropped).jpg",
+    "ext": "jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Susan_Wojcicki_at_TechCrunch_Disrupt_SF_2013_(cropped).jpg",
+    "license": "CC BY 2.0",
+    "author": "TechCrunch"
+  },
+  "eduardo-saverin": {
+    "file": "Eduardo_Saverin_CHINICT.JPG",
+    "ext": "jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Eduardo_Saverin_CHINICT.JPG",
+    "license": "CC BY-SA 3.0",
+    "author": "Gravesv38"
+  },
+  "dustin-moskovitz": {
+    "file": "Dustin_Moskovitz_Headshot.jpg",
+    "ext": "jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Dustin_Moskovitz_Headshot.jpg",
+    "license": "CC BY-SA 3.0",
+    "author": "Dustin Moskovitz"
+  },
+  "chris-hughes": {
+    "file": "Chris_Hughes_(cropped).jpg",
+    "ext": "jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Chris_Hughes_(cropped).jpg",
+    "license": "CC BY 2.0",
+    "author": "USV"
+  },
+  "sheryl-sandberg": {
+    "file": "Sheryl_Sandberg_WEF_2013_(crop_by_James_Tamim).jpg",
+    "ext": "jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Sheryl_Sandberg_WEF_2013_(crop_by_James_Tamim).jpg",
+    "license": "CC BY-SA 2.0",
+    "author": "World Economic Forum from Cologny, Switzerland"
+  },
+  "paul-allen": {
+    "file": "Paul_G._Allen_(cropped).jpg",
+    "ext": "jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Paul_G._Allen_(cropped).jpg",
+    "license": "CC BY-SA 3.0",
+    "author": "Miles Harris"
+  },
+  "steve-ballmer": {
+    "file": "Steve_ballmer_2007_outdoors2-2.jpg",
+    "ext": "jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Steve_ballmer_2007_outdoors2-2.jpg",
+    "license": "CC BY-SA 3.0",
+    "author": "Steve_ballmer_2007_outdoors2.jpg: Martin Olsson (username 'mnemo' on en/sv wikipedia and commons, martin@minimum.se). derivative work: Off2riorob (talk)"
+  },
+  "satya-nadella": {
+    "file": "MS-Exec-Nadella-Satya-2017-08-31-22_(cropped).jpg",
+    "ext": "jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:MS-Exec-Nadella-Satya-2017-08-31-22_(cropped).jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Brian Smale and Microsoft"
+  },
+  "ted-sarandos": {
+    "file": "Ted_Sarandos_at_TAFFF_2026-4.jpg",
+    "ext": "jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Ted_Sarandos_at_TAFFF_2026-4.jpg",
+    "license": "CC BY 4.0",
+    "author": "Kevin Paul"
+  },
+  "joe-gebbia": {
+    "file": "Joe-gebbia-2024.png",
+    "ext": "png",
+    "page": "https://commons.wikimedia.org/wiki/File:Joe-gebbia-2024.png",
+    "license": "CC BY 4.0",
+    "author": "Ryan Lowry"
+  },
+  "nathan-blecharczyk": {
+    "file": "2022_-_Centre_Stage_SM7_8493_(52474319677)_(cropped).jpg",
+    "ext": "jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:2022_-_Centre_Stage_SM7_8493_(52474319677)_(cropped).jpg",
+    "license": "CC BY 2.0",
+    "author": "Web Summit"
+  },
+  "garrett-camp": {
+    "file": "Garrett_Camp_2018_Headshot_Cameron_Harris_Flickr.jpg",
+    "ext": "jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Garrett_Camp_2018_Headshot_Cameron_Harris_Flickr.jpg",
+    "license": "CC BY-SA 2.0",
+    "author": "Cameron Harris"
+  },
+  "dara-khosrowshahi": {
+    "file": "CEO_of_Uber_Technologies_Dara_Khosrowshahi_in_New_York_-_2019_(cropped).jpg",
+    "ext": "jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:CEO_of_Uber_Technologies_Dara_Khosrowshahi_in_New_York_-_2019_(cropped).jpg",
+    "license": "CC BY 4.0",
+    "author": "The Presidential Office of Ukraine."
+  },
+  "greg-brockman": {
+    "file": "Disrupt_SF_TechCrunch_Disrupt_San_Francisco_2019_-_Day_2_(48838200316)_(cropped).jpg",
+    "ext": "jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Disrupt_SF_TechCrunch_Disrupt_San_Francisco_2019_-_Day_2_(48838200316)_(cropped).jpg",
+    "license": "CC BY 2.0",
+    "author": "TechCrunch"
+  },
+  "ilya-sutskever": {
+    "file": "Ilya_Sutskever_and_Sam_Altman_in_TAU_(cropped).jpg",
+    "ext": "jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Ilya_Sutskever_and_Sam_Altman_in_TAU_(cropped).jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Eladkarmel"
+  },
+  "mira-murati": {
+    "file": "Guests_at_the_2026_Met_Gala_274_(Mira_Murati).jpg",
+    "ext": "jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Guests_at_the_2026_Met_Gala_274_(Mira_Murati).jpg",
+    "license": "CC BY 4.0",
+    "author": "SWinxy"
+  },
+  "cristina-junqueira": {
+    "file": "Cris_Junqueira.png",
+    "ext": "png",
+    "page": "https://commons.wikimedia.org/wiki/File:Cris_Junqueira.png",
+    "license": "CC BY-SA 4.0",
+    "author": "Lucasgilbatista"
+  },
+  "frederico-trajano": {
+    "file": "Frederico_Trajano_-_Magalu.jpg",
+    "ext": "jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Frederico_Trajano_-_Magalu.jpg",
+    "license": "CC BY-SA 2.0",
+    "author": "Magazine Luiza Magalu"
+  },
+  "marcel-telles": {
+    "file": "Marcel_Herrmann_Telles.png",
+    "ext": "png",
+    "page": "https://commons.wikimedia.org/wiki/File:Marcel_Herrmann_Telles.png",
+    "license": "CC BY 3.0",
+    "author": "Fundação Estudar"
+  },
+  "guilherme-leal": {
+    "file": "Guilherme_Leal_Cropped.jpg",
+    "ext": "jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Guilherme_Leal_Cropped.jpg",
+    "license": "CC BY 3.0 br",
+    "author": "Fabio Rodrigues Pozzebom/ABr"
+  },
+  "roger-agnelli": {
+    "file": "Roger_agnelli.JPG",
+    "ext": "jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Roger_agnelli.JPG",
+    "license": "CC BY 3.0 br",
+    "author": "Roosewelt Pinheiro/ABr"
+  },
+  "jack-ma": {
+    "file": "20th_Anniversary_Schwab_Foundation_Gala_Dinner_(44887783681)_(cropped).jpg",
+    "ext": "jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:20th_Anniversary_Schwab_Foundation_Gala_Dinner_(44887783681)_(cropped).jpg",
+    "license": "CC BY 2.0",
+    "author": "Foundations World Economic Forum"
+  },
+  "joseph-tsai": {
+    "file": "Joseph_Tsai_at_the_2024_New_York_Liberty_Ticker_Tape_Parade_(cropped).jpg",
+    "ext": "jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Joseph_Tsai_at_the_2024_New_York_Liberty_Ticker_Tape_Parade_(cropped).jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "WOWyerrr"
+  },
+  "daniel-zhang": {
+    "file": "Daniel_Zhang_2023.jpg",
+    "ext": "jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Daniel_Zhang_2023.jpg",
+    "license": "CC BY 4.0",
+    "author": "中国新闻社"
+  },
+  "bill-bowerman": {
+    "file": "Bill_Bowerman.jpg",
+    "ext": "jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Bill_Bowerman.jpg",
+    "license": "Public domain",
+    "author": "University of Oregon"
+  },
+  "phil-knight": {
+    "file": "Phil_Knight_at_White_House_event_1996_(cropped).png",
+    "ext": "png",
+    "page": "https://commons.wikimedia.org/wiki/File:Phil_Knight_at_White_House_event_1996_(cropped).png",
+    "license": "Public domain",
+    "author": "Department of Defense. Defense Information Systems Agency. White House Communications Agency. (06/25/1991 - )"
+  },
+  "sam-walton": {
+    "file": "Sam_Walton_(1992_2)_(cropped).jpg",
+    "ext": "jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Sam_Walton_(1992_2)_(cropped).jpg",
+    "license": "Public domain",
+    "author": "Photo credit: George Bush Presidential Library and Museum"
+  },
+  "robert-noyce": {
+    "file": "Robert_Noyce_with_Motherboard_1959.png",
+    "ext": "png",
+    "page": "https://commons.wikimedia.org/wiki/File:Robert_Noyce_with_Motherboard_1959.png",
+    "license": "CC BY-SA 2.0",
+    "author": "Intel Free Press"
+  },
+  "gordon-moore": {
+    "file": "Gordon_Moore_1978_(cropped).png",
+    "ext": "png",
+    "page": "https://commons.wikimedia.org/wiki/File:Gordon_Moore_1978_(cropped).png",
+    "license": "CC BY-SA 2.0",
+    "author": "Intel Free Press"
+  },
+  "arthur-rock": {
+    "file": "Arthur_Rock.jpg",
+    "ext": "jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Arthur_Rock.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Singhaniket255"
+  },
+  "patrick-collison": {
+    "file": "Patrick_Collison_(cropped).jpg",
+    "ext": "jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Patrick_Collison_(cropped).jpg",
+    "license": "CC BY 2.0",
+    "author": "JD Lasica"
+  },
+  "john-collison": {
+    "file": "The_Prime_Minister_meets_with_the_Founder_&_President_of_Stripe_-_52922981984_(cropped).jpg",
+    "ext": "jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:The_Prime_Minister_meets_with_the_Founder_%26_President_of_Stripe_-_52922981984_(cropped).jpg",
+    "license": "CC BY 2.0",
+    "author": "UK Prime Minister"
+  },
+  "david-neeleman": {
+    "file": "Neeleman_2015.jpg",
+    "ext": "jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Neeleman_2015.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Tokota"
+  },
+  "gianfranco-beting": {
+    "file": "Panda_Beting.jpg",
+    "ext": "jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Panda_Beting.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Bandegom64"
+  }
+}

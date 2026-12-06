@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import { PEOPLE } from '@/lib/catalog'
 import { companyBySlug, personBySlug } from '@/lib/catalog'
 import { getSource } from '@/data/sources'
+import { PersonPhoto, PhotoCredit } from '@/components/PersonPhoto'
 import { CompanyLogo } from '@/components/CompanyLogo'
 import { SourceChips } from '@/components/SourceLinks'
 
@@ -38,9 +39,17 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           <p className="crumb">
             <Link href="/">Início</Link> / <Link href="/pessoas/">Pessoas</Link> / {p.name}
           </p>
-          <p className="tag">{p.role}</p>
-          <h1 className="d">{p.name}</h1>
-          {p.born && <p>Nasceu em {p.born}.</p>}
+          <div className="person-head">
+            <div>
+              <PersonPhoto slug={p.slug} name={p.name} size="lg" />
+              <PhotoCredit slug={p.slug} />
+            </div>
+            <div>
+              <p className="tag">{p.role}</p>
+              <h1 className="d">{p.name}</h1>
+              {p.born && <p>Nasceu em {p.born}.</p>}
+            </div>
+          </div>
           <p style={{ marginTop: 22 }}>
             <Link
               href={`/empresas/${e.slug}/`}

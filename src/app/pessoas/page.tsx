@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { PEOPLE } from '@/lib/catalog'
 import { companyBySlug } from '@/lib/catalog'
+import { PersonPhoto } from '@/components/PersonPhoto'
 import { CompanyLogo } from '@/components/CompanyLogo'
 
 export const metadata: Metadata = {
@@ -33,7 +34,10 @@ export default function Page() {
                 className="card"
                 style={{ minHeight: 260 }}
               >
-                <CompanyLogo e={e} size="sm" />
+                <div className="person-row">
+                  <PersonPhoto slug={p.slug} name={p.name} size="md" />
+                  <CompanyLogo e={e} size="sm" />
+                </div>
                 <h3 className="d" style={{ fontSize: 34 }}>
                   {p.name}
                 </h3>

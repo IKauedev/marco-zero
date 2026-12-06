@@ -31,3 +31,9 @@ Cada empresa traz a história em texto (`src/data/extras.ts`), as pessoas que aj
 
 Todo o código (tipos, funções, variáveis, nomes de arquivos de `src/lib`, `src/data` e `scripts`) está em
 inglês. O conteúdo exibido no site e as URLs (`/empresas`, `/pessoas`…) continuam em português.
+
+## Mapa e fotos
+
+O mapa usa Leaflet com tiles do OpenStreetMap (zoom até a rua, agrupamento por cidade). As fotos de
+pessoas vêm do Wikimedia Commons, só com licença livre (`node --experimental-strip-types
+scripts/fetch-photos.mjs`); autor, licença e link ficam em `src/data/photo-credits.json`.

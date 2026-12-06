@@ -20,8 +20,8 @@ export default function Page() {
             Onde tudo <em>começou</em>
           </h1>
           <p>
-            Cada ponto é a cidade de origem. Linhas tracejadas mostram a chegada ao Brasil. Clique
-            em um ponto para abrir a empresa.
+            Cada marcador é a cidade onde a empresa nasceu. Aproxime até o nível da rua, escolha uma
+            empresa na lista e veja o local exato quando a fonte informa.
           </p>
         </div>
       </div>

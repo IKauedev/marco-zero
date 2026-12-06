@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { SOURCES } from '@/data/sources'
-import { COMPANIES, usedSources } from '@/lib/catalog'
+import { COMPANIES, PEOPLE, usedSources } from '@/lib/catalog'
+import { photoOf } from '@/components/PersonPhoto'
 import credits from '@/data/logo-credits.json'
 
 export const metadata: Metadata = {
@@ -88,6 +89,30 @@ export default function Page() {
                   {c.author ? `, ${c.author}` : ''})
                 </li>
               ) : null
+            })}
+          </ul>
+        </div>
+      </section>
+      <section className="sec">
+        <div className="wrap">
+          <h2 className="d" style={{ fontSize: 'clamp(40px,6vw,80px)', marginBottom: 12 }}>
+            Créditos das <em>fotos</em>
+          </h2>
+          <p style={{ maxWidth: 720, marginBottom: 20 }}>
+            Só usamos retratos com licença livre do Wikimedia Commons, com autor e link do arquivo.
+            Quem não tem foto livre aparece com as iniciais.
+          </p>
+          <ul style={{ columns: '2 320px', fontSize: 14, listStylePosition: 'inside' }}>
+            {PEOPLE.filter((p) => photoOf(p.slug)).map((p) => {
+              const c = photoOf(p.slug)!
+              return (
+                <li key={p.slug}>
+                  {p.name}: {c.author},{' '}
+                  <a href={c.page} target="_blank" rel="noopener noreferrer" className="y">
+                    {c.license}
+                  </a>
+                </li>
+              )
             })}
           </ul>
         </div>

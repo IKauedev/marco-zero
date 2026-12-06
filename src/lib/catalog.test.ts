@@ -15,6 +15,8 @@ import { generateQuestions } from './quiz.ts'
 import { SOURCES } from '../data/sources.ts'
 import { COLLECTIONS } from '../data/collections.ts'
 import { existsSync, readFileSync } from 'node:fs'
+const PHOTOS: Record<string, { ext: string; page: string; license: string; author: string }> =
+  JSON.parse(readFileSync('src/data/photo-credits.json', 'utf8'))
 const CREDITS: Record<string, { page: string; ext?: string }> = JSON.parse(
   readFileSync('src/data/logo-credits.json', 'utf8'),
 )
@@ -133,4 +135,16 @@ test('every company has a story, valid videos and unique person slugs', () => {
   }
   const slugs = PEOPLE.map((p) => p.slug)
   assert.equal(new Set(slugs).size, slugs.length)
+})
+
+test('every person photo is free-licensed, credited and present on disk', () => {
+  for (const [slug, photo] of Object.entries(PHOTOS)) {
+    assert.ok(
+      PEOPLE.some((p) => p.slug === slug),
+      `unknown person: ${slug}`,
+    )
+    assert.ok(existsSync(`public/photos/${slug}.${photo.ext}`), `missing file: ${slug}`)
+    assert.match(photo.license, /^(CC BY|CC0|Public domain|PD)/i, slug)
+    assert.ok(photo.author && photo.page.startsWith('https://commons.wikimedia.org/'), slug)
+  }
 })

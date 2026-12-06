@@ -11,6 +11,7 @@ import {
 } from '@/lib/catalog'
 import { COLLECTIONS } from '@/data/collections'
 import { MILESTONE_LABELS } from '@/data/types'
+import { PersonPhoto } from '@/components/PersonPhoto'
 import { CompanyLogo } from '@/components/CompanyLogo'
 import { VideoEmbed } from '@/components/VideoEmbed'
 import { SeriesChart } from '@/components/Chart'
@@ -148,9 +149,12 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
             {p && (
               <div className="box">
                 <h2 className="d">Quem liderou</h2>
-                <p>
-                  <strong>{p.name}</strong>, {p.role}.{p.born ? ` Nasceu em ${p.born}.` : ''}
-                </p>
+                <div className="person-row">
+                  <PersonPhoto slug={p.slug} name={p.name} size="md" />
+                  <p>
+                    <strong>{p.name}</strong>, {p.role}.{p.born ? ` Nasceu em ${p.born}.` : ''}
+                  </p>
+                </div>
                 <p style={{ marginTop: 16 }}>
                   <Link className="pill" href={`/pessoas/${p.slug}/`}>
                     Ver o perfil completo →
@@ -163,11 +167,14 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
                 <h2 className="d">Quem ajudou a construir</h2>
                 <ul style={{ display: 'grid', gap: 10, listStyle: 'none', padding: 0 }}>
                   {team.map((m) => (
-                    <li key={m.slug}>
-                      <Link href={`/pessoas/${m.slug}/`}>
-                        <strong>{m.name}</strong>
-                      </Link>
-                      , {m.role}. {m.contribution}
+                    <li key={m.slug} className="person-row">
+                      <PersonPhoto slug={m.slug} name={m.name} size="sm" />
+                      <span>
+                        <Link href={`/pessoas/${m.slug}/`}>
+                          <strong>{m.name}</strong>
+                        </Link>
+                        , {m.role}. {m.contribution}
+                      </span>
                     </li>
                   ))}
                 </ul>
