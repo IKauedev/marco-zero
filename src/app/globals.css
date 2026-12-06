@@ -1489,3 +1489,316 @@ em {
   margin-top: 16px;
   opacity: 0.8;
 }
+
+/* ---- effects (loader, cursor, smooth scroll, reveal, hero) ---- */
+html.smooth {
+  scroll-behavior: auto;
+}
+body.is-loading {
+  overflow: hidden;
+}
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: var(--y);
+  color: var(--k);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  animation: loader-out 0.5s 1.35s var(--ease) forwards;
+}
+.loader b {
+  font-size: clamp(80px, 18vw, 220px);
+  line-height: 0.9;
+  font-stretch: 125%;
+}
+.loader span {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 8px;
+  width: 100%;
+  background: var(--k);
+  transform-origin: left;
+}
+@keyframes loader-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+.progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 3px;
+  z-index: 120;
+  pointer-events: none;
+}
+.progress div {
+  height: 100%;
+  background: var(--y);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.cur-dot,
+.cur-ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 250;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.cur-dot::before,
+.cur-ring::before {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+.cur-dot::before {
+  width: 7px;
+  height: 7px;
+  background: var(--y);
+}
+.cur-ring::before {
+  width: 38px;
+  height: 38px;
+  border: 1.5px solid var(--y);
+  transition:
+    width 0.25s var(--ease),
+    height 0.25s var(--ease),
+    background 0.25s;
+}
+.cur-ring.hot::before {
+  width: 64px;
+  height: 64px;
+  background: #ffd60a33;
+}
+html.cursor-on .cur-dot,
+html.cursor-on .cur-ring {
+  opacity: 1;
+}
+html.cursor-text .cur-dot,
+html.cursor-text .cur-ring {
+  opacity: 0;
+}
+html.has-cursor,
+html.has-cursor a,
+html.has-cursor button,
+html.has-cursor label,
+html.has-cursor summary,
+html.has-cursor [role='button'] {
+  cursor: none;
+}
+html.has-cursor input,
+html.has-cursor textarea {
+  cursor: text;
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.7s var(--ease) var(--d, 0ms),
+    transform 0.7s var(--ease) var(--d, 0ms);
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+.to-top {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 90;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--w);
+  color: var(--k);
+  font: 700 20px var(--body);
+  box-shadow: 0 8px 24px #0006;
+  opacity: 0;
+  transform: translateY(16px) scale(0.8);
+  pointer-events: none;
+  transition:
+    opacity 0.3s,
+    transform 0.3s var(--ease),
+    background 0.2s;
+}
+.to-top.on {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.to-top:hover {
+  background: var(--y);
+}
+/* hero */
+.hero {
+  position: relative;
+  overflow: hidden;
+}
+.hero > :not(.stickers):not(.corner):not(.cue) {
+  position: relative;
+  z-index: 2;
+}
+.corner {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  border: 0 solid #ffffff66;
+  pointer-events: none;
+}
+.corner.tl {
+  left: var(--gut);
+  top: 90px;
+  border-width: 1.5px 0 0 1.5px;
+}
+.corner.tr {
+  right: var(--gut);
+  top: 90px;
+  border-width: 1.5px 1.5px 0 0;
+}
+.swash-wrap {
+  position: relative;
+  display: inline-block;
+}
+.swash {
+  position: absolute;
+  left: 0;
+  bottom: -0.04em;
+  width: 100%;
+  height: 0.12em;
+  overflow: visible;
+  clip-path: inset(0 100% 0 0);
+  animation: swash 0.75s 0.5s cubic-bezier(0.65, 0.05, 0.25, 1) forwards;
+}
+.swash path {
+  fill: none;
+  stroke: var(--w);
+  stroke-width: 5;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+@keyframes swash {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+.stickers {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.sticker {
+  position: absolute;
+  width: clamp(64px, 8vw, 120px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--w);
+  border: 5px solid var(--w);
+  box-shadow: 0 12px 30px #0008;
+  pointer-events: auto;
+  cursor: pointer;
+  transform: translate(calc(var(--mx, 0) * var(--d) * -1px), calc(var(--my, 0) * var(--d) * -1px))
+    rotate(var(--r));
+  animation: bob 5s ease-in-out infinite;
+}
+.sticker img {
+  width: 62%;
+  height: 62%;
+  object-fit: contain;
+}
+.sticker.pop img {
+  animation: pop 0.35s var(--ease);
+}
+@keyframes bob {
+  50% {
+    margin-top: -12px;
+  }
+}
+@keyframes pop {
+  0% {
+    transform: scale(0.85, 1.12);
+  }
+  60% {
+    transform: scale(1.12, 0.92);
+  }
+  to {
+    transform: none;
+  }
+}
+.cue {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: #ffffffb3;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+.cue-mouse {
+  position: relative;
+  width: 22px;
+  height: 34px;
+  border: 2px solid currentColor;
+  border-radius: 12px;
+}
+.cue-mouse b {
+  position: absolute;
+  left: 50%;
+  top: 6px;
+  width: 3px;
+  height: 7px;
+  margin-left: -1.5px;
+  border-radius: 2px;
+  background: currentColor;
+  animation: cue-wheel 1.6s var(--ease) infinite;
+}
+@keyframes cue-wheel {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  70% {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 0;
+  }
+}
+@media (max-width: 760px) {
+  .stickers {
+    opacity: 0.5;
+  }
+  .cue,
+  .corner {
+    display: none;
+  }
+  .to-top {
+    right: 14px;
+    bottom: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .loader,
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

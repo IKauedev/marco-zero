@@ -7,6 +7,16 @@ import { HorizontalBars } from '@/components/Chart'
 import { CountUp } from '@/components/CountUp'
 import { DailyStory } from '@/components/DailyStory'
 import { CompanyLogo, hasLogo } from '@/components/CompanyLogo'
+import { HeroStickers } from '@/components/HeroStickers'
+
+const STICKERS = [
+  { slug: 'spacex', name: 'spacex', src: '/logos/spacex.svg' },
+  { slug: 'apple', name: 'apple', src: '/logos/apple.svg' },
+  { slug: 'nubank', name: 'nubank', src: '/logos/nubank.svg' },
+  { slug: 'netflix', name: 'netflix', src: '/logos/netflix.svg' },
+  { slug: 'google', name: 'google', src: '/logos/google.svg' },
+  { slug: 'tesla', name: 'tesla', src: '/logos/tesla.svg' },
+]
 
 export default function Home() {
   const countries = new Set(COMPANIES.map((e) => e.country)).size
@@ -17,13 +27,28 @@ export default function Home() {
   return (
     <>
       <section className="hero">
+        <HeroStickers items={STICKERS} />
+        <span className="corner tl" aria-hidden="true" />
+        <span className="corner tr" aria-hidden="true" />
         <div className="live">
           <i />
           <strong>{COMPANIES.length}</strong>
           <span className="tag">histórias com fonte</span>
         </div>
         <h1 className="d">
-          Todo <em>gigante</em> começou pequeno
+          Todo{' '}
+          <em className="swash-wrap">
+            gigante
+            <svg
+              className="swash"
+              viewBox="0 0 300 18"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <path d="M3 12 C 60 4, 150 3, 297 7" />
+            </svg>
+          </em>{' '}
+          começou pequeno
         </h1>
         <p className="lead">
           A história de {COMPANIES.length} empresas e de quem as construiu: o começo, as crises e as
@@ -37,7 +62,14 @@ export default function Home() {
             Ver a linha do tempo
           </Link>
         </div>
+        <a className="cue" href="#conteudo-inicio" aria-label="Rolar para baixo">
+          <span className="cue-mouse">
+            <b />
+          </span>
+          <span className="mono">Role</span>
+        </a>
       </section>
+      <span id="conteudo-inicio" />
       <div className="marquee" aria-hidden="true">
         <div className="d">{names.repeat(4)}</div>
       </div>

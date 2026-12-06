@@ -3,6 +3,7 @@ import { Saira, Rubik } from 'next/font/google'
 import './globals.css'
 import { Header } from '@/components/Header'
 import { Footer } from '@/components/Footer'
+import { Effects } from '@/components/Effects'
 
 const display = Saira({
   subsets: ['latin'],
@@ -29,6 +30,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a className="skip" href="#conteudo">
           Ir para o conteúdo
         </a>
+        <Effects />
         <Header />
         <main id="conteudo">{children}</main>
         <Footer />
