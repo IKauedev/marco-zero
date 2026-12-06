@@ -439,11 +439,11 @@ export const BRAZILIAN: CompanyBase[] = [
     leader: 'Gabriel Braga',
     summary: 'O aluguel de imóveis sem fiador e sem papelada.',
     intro:
-      'O QuintoAndar foi fundado em 2013 por Gabriel Braga e André Penha, em São Paulo, para simplificar o aluguel de imóveis.',
+      'O QuintoAndar foi fundado em 2013 por Gabriel Braga e André Penha, que se conheceram num MBA em Stanford. Começaram em Campinas (SP) e só depois chegaram a São Paulo.',
     milestones: [
       {
         year: 2013,
-        text: 'Fundação da empresa em São Paulo.',
+        text: 'Fundação da empresa, com os primeiros dois anos em Campinas (SP) para testar o modelo.',
         type: 'founding',
         sources: ['quintoandar'],
       },
@@ -939,7 +939,7 @@ export const BRAZILIAN: CompanyBase[] = [
     city: 'Rio de Janeiro',
     coord: [-22.91, -43.17],
     founded: 2000,
-    founders: 'Constantino de Oliveira (Nenê Constantino)',
+    founders: 'Constantino de Oliveira Júnior',
     leader:
       'Constantino de Oliveira Júnior era o presidente na estreia; Celso Ferrer é o CEO citado pela fonte',
     summary:
@@ -1081,10 +1081,10 @@ export const BRAZILIAN: CompanyBase[] = [
         sources: ['hotmart'],
       },
       {
-        year: 2010,
-        text: 'Os dois sócios vencem um concurso de startups, o que dá impulso financeiro ao projeto.',
+        year: 2011,
+        text: 'Os sócios vencem o concurso “Sua Ideia Vale 1 Milhão”, do Buscapé, segundo Resende quatro meses depois do lançamento em abril (a Wikipédia data a vitória em 2010).',
         type: 'turning',
-        sources: ['hotmart'],
+        sources: ['hotmart', 'tecmundoHotmart'],
       },
       {
         year: 2011,

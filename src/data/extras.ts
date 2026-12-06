@@ -344,7 +344,7 @@ export const EXTRAS: Record<string, CompanyExtra> = {
   },
   quintoandar: {
     story: [
-      'O QuintoAndar foi fundado no início de 2013, em São Paulo, por Gabriel Braga e André Penha, que é cofundador e diretor de tecnologia (CTO).',
+      'O QuintoAndar foi fundado no início de 2013 por Gabriel Braga e André Penha, que é cofundador e diretor de tecnologia (CTO). Os dois se conheceram num MBA em Stanford e passaram os dois primeiros anos em Campinas (SP), testando o modelo, antes de chegar a São Paulo.',
       'No aluguel, a empresa dispensa fiador, seguro-fiança e depósito caução, e envia um fotógrafo ao imóvel para criar o anúncio. As visitas são agendadas pelo aplicativo e acompanhadas por corretores.',
       'Em 2019, uma rodada liderada pelo SoftBank a colocou entre os unicórnios. Hoje está presente em mais de 70 cidades brasileiras.',
     ],
@@ -657,7 +657,7 @@ export const EXTRAS: Record<string, CompanyExtra> = {
   },
   hotmart: {
     story: [
-      'A ideia da Hotmart surgiu em 2007, quando João Pedro Resende escreveu um ebook e procurou a melhor alternativa para divulgá-lo. Ele se associou a Mateus Bicalho e, juntos, criaram a plataforma, que em 2010 ganhou impulso financeiro ao vencer um concurso de startups.',
+      'A ideia da Hotmart surgiu em 2007, quando João Pedro Resende escreveu um ebook e procurou a melhor alternativa para divulgá-lo. Ele se associou a Mateus Bicalho e, juntos, criaram a plataforma. Segundo Resende, quatro meses depois do lançamento, em abril de 2011, a Hotmart venceu o concurso “Sua Ideia Vale 1 Milhão”, do Buscapé; a Wikipédia data a vitória em 2010.',
       'O modelo se baseia na venda de produtos digitais, como cursos online, ebooks, audiolivros e podcasts, numa rede de afiliados. A plataforma tem quatro tipos de cliente: produtor, coprodutor, afiliado e comprador, e permite começar até como afiliado, sem investir dinheiro, segundo a Wikipédia.',
       'Começou no Brasil e depois chegou a Colômbia, Espanha, México, Países Baixos, Estados Unidos, França e Reino Unido. Em 2020 comprou a Teachable e, em 2021, segundo a fonte, passava de 26 milhões de usuários.',
     ],

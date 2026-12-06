@@ -564,46 +564,50 @@ export const LEADERS: Record<string, Leader[]> = {
   ],
   picpay: [
     {
-      name: 'Empresários capixabas e Eduardo Chedid',
+      name: 'Anderson Chamon e dois amigos, e Eduardo Chedid',
       role: 'Fundadores e CEO desde 2024',
-      life: 'O PicPay foi criado em 2012 por empreendedores do Espírito Santo, em Vitória; a fonte não nomeia os fundadores. Eduardo Chedid é o CEO desde 2024.',
+      life: 'O PicPay foi criado em Vitória (ES) por Anderson Chamon, hoje vice-presidente de produtos e tecnologia, e dois amigos. Eduardo Chedid é o CEO desde 2024.',
       idea: 'Simplificar pagamentos pelo celular, com transferências instantâneas e pagamento por QR code antes do Pix.',
       building:
         'Em 2015 o Banco Original comprou uma participação, o que marcou a entrada do grupo J&F, que depois passou a controlar a empresa; em janeiro de 2026 fez a oferta inicial de ações na Nasdaq, captando US$ 435 milhões.',
-      sources: ['picpay'],
+      sacrifices:
+        'Lançado no fim de 2012, o aplicativo demorou a engrenar: só ganhou tração cerca de três anos depois. Chamon contou que, no começo, conhecia pelo nome todos os usuários e que “o foguete caiu para o lado”.',
+      sources: ['picpay', 'sdPicpay'],
     },
   ],
   stone: [
     {
       name: 'André Street e Eduardo Pontes',
       role: 'Fundadores',
-      life: 'A fonte do site não traz a biografia de Street e Pontes.',
-      idea: 'Fundaram a Stone motivados pelo fim da exclusividade das maquininhas de cartão no Brasil.',
+      life: 'Street já tinha empresas de pagamentos antes da Stone. Vendeu a Braspag, sua primeira empresa de pagamentos, e em 2010 fez os primeiros investimentos em startups, como a Moip e a CloudWalk.',
+      idea: 'Fundaram a Stone em 2012, motivados pelo fim da exclusividade das maquininhas de cartão no Brasil; a empresa ajudou a quebrar o duopólio Cielo–Rede.',
       building:
         'Passaram dois anos se preparando, com licenças das bandeiras Visa e Mastercard, e entraram em operação em 2014. Em 2016 compraram a Elavon do Brasil e, em outubro de 2018, abriram capital na Nasdaq.',
-      sources: ['stone'],
+      sources: ['bjStreet', 'stone'],
     },
   ],
   quintoandar: [
     {
       name: 'Gabriel Braga e André Penha',
       role: 'Cofundadores; Penha é o diretor de tecnologia (CTO)',
-      life: 'Fundaram o QuintoAndar no início de 2013, em São Paulo. A fonte não traz a biografia de cada um.',
-      idea: 'Tirar do aluguel a exigência de fiador, seguro-fiança e depósito caução, e enviar um fotógrafo ao imóvel para criar o anúncio, com visitas agendadas pelo aplicativo.',
+      life: 'Os dois se conheceram num MBA em Stanford, onde o modelo do QuintoAndar começou a ser pensado.',
+      idea: 'Queriam criar algo que resolvesse um problema real da vida das pessoas, em vez de procurar emprego numa grande empresa. O resultado foi um aluguel sem fiador, seguro-fiança ou depósito caução, com fotógrafo enviado ao imóvel e visitas agendadas pelo aplicativo.',
       building:
-        'Em 2019 uma rodada liderada pelo SoftBank a colocou entre os unicórnios; hoje está em mais de 70 cidades brasileiras.',
-      sources: ['quintoandar'],
+        'Em 2013 se instalaram em Campinas (SP) e passaram dois anos testando e aprimorando o modelo antes de expandir para outras cidades. Em setembro de 2019, um aporte de US$ 250 milhões liderado pelo SoftBank os colocou entre os unicórnios; segundo Penha, o dinheiro os procurou, e eles não estavam captando.',
+      sacrifices:
+        'Voltaram ao Brasil cada um com uma dívida de US$ 200 mil, do MBA. “No começo todo mundo falava que o nosso negócio não fazia sentido”, disse Penha.',
+      sources: ['imQuintoAndar', 'quintoandar'],
     },
   ],
   '99': [
     {
-      name: 'Paulo Veras, Renato Freitas e Ariel Lambrecht',
+      name: 'Ariel Lambrecht, Renato Freitas e Paulo Veras',
       role: 'Fundadores',
-      life: 'Fundaram a 99 em 2012, em São Paulo, com o nome 99 Táxi. A fonte do site não traz a biografia de cada um.',
-      idea: 'Um aplicativo que conectava taxistas e passageiros.',
+      life: 'Os três eram da USP: Lambrecht e Freitas, colegas de curso de Mecatrônica na Escola Politécnica e sócios numa startup acadêmica de compartilhamento de documentos; Veras, outro colega da universidade, era um empreendedor com experiência de mercado.',
+      idea: 'Depois de uma viagem à Alemanha, Lambrecht ficou admirado com o uso de aplicativos para pedir táxi. Contou a Freitas, e os dois levaram a ideia a Veras.',
       building:
-        'Em agosto de 2016 lançou o 99POP, com motoristas comuns, para concorrer com o Uber; recebeu aporte da Didi Chuxing em janeiro de 2017 e foi comprada por ela em janeiro de 2018, num negócio estimado em US$ 1 bilhão, virando o primeiro unicórnio do Brasil.',
-      sources: ['n99'],
+        'Fundaram o 99 Táxi em junho de 2012, com investimento inicial de R$ 50 mil. O primeiro aporte semente, de R$ 3 milhões, veio em 2013, com seis investidores e liderança da Monashees. A série A (US$ 15 milhões) foi em fevereiro de 2015 e a B (US$ 25 milhões) em abril. Em agosto de 2016 lançou o 99Pop, para concorrer com o Uber; em janeiro de 2017 recebeu US$ 100 milhões liderados pela Didi Chuxing e, em maio, outros US$ 100 milhões. Em janeiro de 2018 foi comprada pela Didi, que já tinha cerca de 30%, por US$ 1 bilhão.',
+      sources: ['mobiletime99', 'n99'],
     },
   ],
   vale: [
@@ -629,12 +633,21 @@ export const LEADERS: Record<string, Leader[]> = {
   ],
   xp: [
     {
-      name: 'Guilherme Benchimol e Marcelo Maisonnave',
-      role: 'Cofundadores',
+      name: 'Guilherme Benchimol',
+      role: 'Cofundador',
       person: 'guilherme-benchimol',
-      life: 'Criaram em 2001, em Porto Alegre, a XP Investimentos, como rede de agentes autônomos de investimento. A fonte do site não traz a biografia dos dois.',
+      life: 'Criou a XP Investimentos em Porto Alegre com Marcelo Maisonnave, como rede de agentes autônomos de investimento.',
       building:
-        'Em 2007, com a Americainvest, a XP virou corretora; cresceu por compras (Clear, em 2014, por US$ 90 milhões; Rico, em 2016). Em 2017 o Itaú Unibanco anunciou a compra de 49,9% da XP por R$ 5,7 bilhões.',
+        'Em 2007, com a Americainvest, a XP virou corretora; cresceu por compras (Clear, em 2014, por US$ 90 milhões; Rico, em 2016). Em 2017 o Itaú Unibanco anunciou a compra de 49,9% da XP por R$ 5,7 bilhões. Segundo ele, o sucesso até 2009 veio da capacidade de execução: “eu cuidava dos mínimos detalhes, fazia de tudo”.',
+      sacrifices:
+        'O pior momento foi em 2009, quando a XP deixava de ser uma simples corretora para virar uma plataforma de investimentos e já tinha cerca de 100 funcionários. “Eu era bom na execução e não sabia delegar”, disse; eram 16 horas de trabalho por dia, sete dias por semana, sem um mentor: “ninguém te ensina sobre essa fase”.',
+      sources: ['imXp', 'xp'],
+    },
+    {
+      name: 'Marcelo Maisonnave',
+      role: 'Cofundador',
+      person: 'marcelo-maisonnave',
+      life: 'Cofundou a XP Investimentos em 2001, em Porto Alegre. A fonte do site não traz sua biografia.',
       sources: ['xp'],
     },
   ],
@@ -792,21 +805,22 @@ export const LEADERS: Record<string, Leader[]> = {
   gol: [
     {
       name: 'Constantino de Oliveira Júnior',
-      role: 'Presidente da Gol',
+      role: 'Fundador e presidente da Gol',
       person: 'constantino-de-oliveira-junior',
-      life: 'Era o presidente da companhia na apresentação ao público, em 5 de janeiro de 2001, num hotel em São Paulo. A fonte do site não traz sua biografia.',
+      life: 'Segundo a memória publicada pelo NeoFeed após sua morte, em 24 de janeiro de 2026, aos 57 anos, ele fundou a Gol e era filho de Nenê Constantino, fundador do grupo de ônibus Comporte (Breda). Em 2022 foi um dos criadores da holding Abra.',
+      idea: 'A Gol nasceu com o modelo de baixo custo, para levar o avião a mais brasileiros. Foi apresentada ao público em 5 de janeiro de 2001, num hotel em São Paulo.',
       building:
-        'A estreia comercial foi em 15 de janeiro de 2001, num Boeing 737-700 de Brasília a Congonhas.',
+        'A estreia comercial foi em 15 de janeiro de 2001, num Boeing 737-700 de Brasília a Congonhas. Em 24 de junho de 2004, a Gol fez a primeira oferta pública de ações de uma companhia aérea brasileira.',
       sacrifices:
-        'Sob sua gestão, a companhia passou pela colisão de um Boeing 737 com um jato Legacy 600 em setembro de 2006 e fechou 2007 no vermelho.',
-      sources: ['gol'],
+        'Sob sua gestão, a companhia passou pelo acidente do voo 1907, em setembro de 2006 (colisão de um Boeing 737 com um jato Legacy 600), e pela pandemia de covid-19. A Gol fechou 2007 no vermelho.',
+      sources: ['gol', 'neofeedGol'],
     },
     {
       name: 'Nenê Constantino',
-      role: 'Fundador',
+      role: 'Fundador do grupo Comporte (Breda), pai do fundador da Gol',
       person: 'nene-constantino',
-      life: 'Constantino de Oliveira fundou a Gol, a primeira companhia aérea brasileira criada no século XXI, em 1º de agosto de 2000.',
-      sources: ['gol'],
+      life: 'Fundou o grupo de ônibus que deu origem à Expresso União, em 1957, segundo o NeoFeed. A Wikipédia o cita como fundador da Gol; a memória do NeoFeed atribui a fundação da companhia ao filho, Constantino de Oliveira Júnior.',
+      sources: ['gol', 'neofeedGol'],
     },
   ],
   renner: [
@@ -826,18 +840,20 @@ export const LEADERS: Record<string, Leader[]> = {
       name: 'João Pedro Resende',
       role: 'Cofundador e CEO',
       person: 'joao-pedro-resende',
-      life: 'A fonte do site não traz detalhes da infância ou da formação de Resende.',
-      idea: 'Em 2007 escreveu um ebook e procurou a melhor alternativa para popularizá-lo; daí surgiu a ideia da plataforma.',
+      life: 'Interessou-se por tecnologia ainda adolescente, movido pelos videogames, e se formou em ciência da computação na PUC-MG. Antes da Hotmart, criou com outros dois sócios a MobWorks, de aplicativos móveis e jogos, em 2004, quando os celulares não tinham tela colorida, 3G, GPS nem WiFi. Passou depois por empresas de software de Belo Horizonte, como desenvolvedor, líder técnico, arquiteto de sistemas e gerente de projetos.',
+      idea: 'Com amigos de jogos online, mantinha um site e um fórum sobre games e assumiu a monetização do site. Ali aprendeu marketing, conheceu programas de afiliados e escreveu um e-book sobre tráfego na internet, a primeira venda de um produto digital. Criou a Hotmart para resolver os problemas que ele mesmo viveu ao vender seu produto.',
       building:
-        'Associou-se a Mateus Bicalho. Em 2010 a dupla venceu um concurso de startups, que deu impulso econômico, e em 2011 a empresa foi fundada. Expandiu-se para países como Colômbia, Espanha, México e Estados Unidos, e em 2020 comprou a Teachable.',
-      sources: ['hotmart', 'hotmartSite'],
+        'Em fevereiro de 2011, ele e o sócio pediram demissão para se dedicar à empresa, que naquele mês teve o recorde de faturamento de R$ 182. A Hotmart foi lançada em abril de 2011 e, quatro meses depois, venceu o concurso “Sua Ideia Vale 1 Milhão”, do Buscapé, segundo ele (a Wikipédia data a vitória em 2010). Teve dois processos de investimento e passou de zero a mais de 240 funcionários, dando lucro, segundo seu relato de 2017.',
+      sacrifices:
+        'Largou o emprego com economias que duravam um ano, o prazo para o negócio dar certo. A MobWorks fechou depois de dois anos e meio, com saldo zero e algum prejuízo, porque cheques a receber não foram compensados; os três sócios eram técnicos e sem experiência comercial, e a empresa entregou vendas e marketing a uma agência, o que ele chama de uma das piores decisões. Daí tirou a lição de nunca delegar o comercial e o marketing a terceiros.',
+      sources: ['tecmundoHotmart', 'hotmart'],
     },
     {
       name: 'Mateus Bicalho',
       role: 'Cofundador',
       person: 'mateus-bicalho',
-      life: 'Associou-se a João Pedro Resende para criar a plataforma. A fonte do site não traz sua biografia.',
-      sources: ['hotmart'],
+      life: 'Associou-se a João Pedro Resende para criar a plataforma e, com ele, pediu demissão em fevereiro de 2011 para se dedicar à empresa em tempo integral. A fonte do site não traz sua biografia.',
+      sources: ['tecmundoHotmart', 'hotmart'],
     },
   ],
 }

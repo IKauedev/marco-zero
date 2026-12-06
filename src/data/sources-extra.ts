@@ -49,6 +49,38 @@ export const EXTRA_SOURCES: Record<string, Source> = {
   fdiv: w('Pentium FDIV bug', 'Pentium_FDIV_bug'),
   newton: w('Apple Newton', 'Apple_Newton'),
   zune: w('Zune', 'Zune'),
+  // Interviews and reporting used for the life stories
+  tecmundoHotmart: {
+    title:
+      'Perfil: JP Resende fala sobre dificuldade em empreender e planos da Hotmart (TecMundo, 2017)',
+    url: 'https://www.tecmundo.com.br/mercado/121241-perfil-jp-resende-fala-dificuldade-empreender-planos-hotmart.htm',
+  },
+  imQuintoAndar: {
+    title:
+      'QuintoAndar: “no começo todos diziam que o negócio não fazia sentido” (InfoMoney, 2019)',
+    url: 'https://www.infomoney.com.br/?p=1336196',
+  },
+  imXp: {
+    title: 'Fundador da XP, Benchimol revela fase mais angustiante (InfoMoney, 2019)',
+    url: 'https://www.infomoney.com.br/?p=1308001',
+  },
+  mobiletime99: {
+    title: 'Como a 99 surgiu e se tornou o primeiro unicórnio brasileiro (Mobile Time, 2024)',
+    url: 'https://www.mobiletime.com.br/museu-movel/05/04/2024/como-a-99-surgiu-e-se-tornou-o-primeiro-unicornio-brasileiro/',
+  },
+  neofeedGol: {
+    title: 'Memória: Constantino de Oliveira Júnior, o homem que fez o Brasil voar (NeoFeed, 2026)',
+    url: 'https://neofeed.com.br/insiders/memoria-constantino-de-oliveira-junior-o-homem-que-fez-o-brasil-voar/',
+  },
+  sdPicpay: {
+    title:
+      'PicPay chega a 50 milhões de usuários; fundador relembra os primeiros anos (Seu Dinheiro, 2021)',
+    url: 'https://www.seudinheiro.com/2021/empresas/picpay-entrevista-anderson-chamon-50-milhoes',
+  },
+  bjStreet: {
+    title: 'André Street, o maior VC pessoa física do Brasil (Brazil Journal)',
+    url: 'https://braziljournal.com/andre-street-o-maior-vc-pessoa-fisica-do-brasil',
+  },
   // People (English Wikipedia)
   vogels: w('Werner Vogels', 'Werner_Vogels'),
   zuckerberg: w('Mark Zuckerberg', 'Mark_Zuckerberg'),
