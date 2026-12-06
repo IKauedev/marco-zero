@@ -154,6 +154,18 @@ test('every person photo is free-licensed, credited and present on disk', () => 
   }
 })
 
+test('every company says what its first invention was and whether it worked', () => {
+  for (const e of COMPANIES) {
+    assert.ok(e.first, `${e.slug}: no first invention`)
+    assert.ok(e.first.text.length > 60, `${e.slug}: first invention text too short`)
+    assert.ok(['certo', 'errado', 'misto'].includes(e.first.outcome), `${e.slug}: outcome`)
+    if (e.first.outcome !== 'certo')
+      assert.ok(e.first.hit, `${e.slug}: needs the first one that worked`)
+    assert.ok(e.first.sources.length > 0, `${e.slug}: first invention has no source`)
+    for (const id of e.first.sources) assert.ok(SOURCES[id], `${e.slug}: missing source ${id}`)
+  }
+})
+
 test('every company tells the life story of its leaders, with valid sources and profiles', () => {
   for (const e of COMPANIES) {
     const leaders = leadersOf(e.slug)

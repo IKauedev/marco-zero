@@ -260,6 +260,43 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         </section>
       )}
 
+      {e.first && (
+        <section className="sec">
+          <div className="wrap" style={{ display: 'grid', gap: 18 }}>
+            <h2 className="d">
+              A primeira <em>invenção</em>
+            </h2>
+            <div className="firsts">
+              <div className={`box first ${e.first.outcome}`}>
+                <p className="tag">
+                  {e.first.outcome === 'certo'
+                    ? 'Deu certo'
+                    : e.first.outcome === 'errado'
+                      ? 'Não deu certo'
+                      : 'Resultado misto'}
+                </p>
+                <h3 className="d">
+                  {e.first.title} <em>({e.first.year})</em>
+                </h3>
+                <p>{e.first.text}</p>
+              </div>
+              {e.first.hit && (
+                <div className="box first certo">
+                  <p className="tag">A primeira que deu certo</p>
+                  <h3 className="d">
+                    {e.first.hit.title} <em>({e.first.hit.year})</em>
+                  </h3>
+                  <p>{e.first.hit.text}</p>
+                </div>
+              )}
+            </div>
+            <p style={{ fontSize: 13, opacity: 0.8 }}>
+              Fonte: <SourceList ids={e.first.sources} />
+            </p>
+          </div>
+        </section>
+      )}
+
       {e.failures && (
         <section className="sec">
           <div className="wrap" style={{ display: 'grid', gap: 18 }}>
@@ -313,6 +350,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
               ...e.sources,
               ...(e.series?.sources ?? []),
               ...(e.failures ?? []).flatMap((x) => x.sources),
+              ...(e.first?.sources ?? []),
             ]}
           />
         </div>

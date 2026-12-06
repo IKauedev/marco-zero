@@ -1802,3 +1802,22 @@ html.has-cursor textarea {
     transform: none;
   }
 }
+
+/* first invention */
+.firsts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 18px;
+}
+.first .tag {
+  margin-bottom: 8px;
+}
+.first.errado {
+  border-left: 6px solid #e5484d;
+}
+.first.certo {
+  border-left: 6px solid var(--y);
+}
+.first.misto {
+  border-left: 6px solid #f5a524;
+}

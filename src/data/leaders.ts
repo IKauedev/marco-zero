@@ -856,4 +856,53 @@ export const LEADERS: Record<string, Leader[]> = {
       sources: ['tecmundoHotmart', 'hotmart'],
     },
   ],
+  'coca-cola': [
+    {
+      name: 'John Stith Pemberton',
+      role: 'Criador da Coca-Cola',
+      person: 'john-pemberton',
+      life: 'Coronel confederado ferido na Guerra Civil, tinha formação em medicina e ficou dependente de morfina. Procurou um substituto para a droga e, em 1885, registrou na sua farmácia em Columbus (Geórgia) o French Wine Coca.',
+      idea: 'O tônico pode ter sido inspirado no sucesso do Vin Mariani, vinho de coca franco-corso, mas incluía a noz de cola africana, fonte da cafeína. Em 1886, a lei seca de Atlanta o levou a criar a versão sem álcool, a Coca-Cola.',
+      building:
+        'Vendeu a bebida como remédio, “cura” para vício em morfina, indigestão e dores de cabeça. Em janeiro de 1888 formou uma sociedade com quatro empresários de Atlanta, e a Coca-Cola Company de 1888 foi registrada com participação do filho dele, Charley.',
+      sacrifices:
+        'Morreu em 16 de agosto de 1888, de câncer de estômago, depois de vender a participação nos direitos. Em 1914 surgiu a acusação de que sua assinatura no documento de venda foi falsificada, versão que algumas fontes atribuem ao filho.',
+      sources: ['pemberton', 'cocaHistory'],
+    },
+    {
+      name: 'Asa Griggs Candler',
+      role: 'Dono e construtor da Coca-Cola Company',
+      person: 'asa-candler',
+      life: 'Nasceu em 30 de dezembro de 1851, em Villa Rica (Geórgia), numa família de 11 filhos. Era farmacêutico em Atlanta e foi prefeito da cidade de 1916 a 1919.',
+      idea: 'Em abril de 1888 comprou um terço da fórmula e, em agosto, os direitos restantes; ao todo, investiu cerca de US$ 2.300 na bebida. Antes de ficar com o nome Coca-Cola, vendeu uma versão sob os nomes Yum Yum e Koke, que não pegaram.',
+      building:
+        'Abriu a Coca-Cola Company em 1892 e montou fábricas de xarope em Dallas (1894), Chicago e Los Angeles (1895), Filadélfia (1897) e Nova York (1899). Em 1899 deixou outros dois empresários engarrafarem a bebida por US$ 1.',
+      sacrifices:
+        'Percebeu depois que o contrato de engarrafamento foi “um grave erro”: sem prazo, ele travou o preço da bebida em 5 centavos por décadas e gerou problemas legais.',
+      sources: ['candler', 'cocaHistory'],
+    },
+    {
+      name: 'Robert W. Woodruff',
+      role: 'Presidente de 1923 a 1955',
+      person: 'robert-woodruff',
+      life: 'Nasceu em 6 de dezembro de 1889, em Columbus (Geórgia), filho de Ernest Woodruff. Foi reprovado na Georgia Tech e passou por Emory. Aos 19 anos, recusando ofertas do pai, trabalhou como operário numa fundição, foi demitido depois de um ano e voltou à empresa até chegar a vendas.',
+      building:
+        'Foi eleito presidente da Coca-Cola em 1923, depois que o pai liderou a compra da empresa em 1919. Expandiu a companhia e levou a bebida ao resto do mundo, além de incentivar o consumo em casa com o pacote de seis garrafas.',
+      sources: ['woodruff', 'cocaHistory'],
+    },
+  ],
+  xiaomi: [
+    {
+      name: 'Lei Jun',
+      role: 'Fundador, presidente e CEO',
+      person: 'lei-jun',
+      life: 'Nasceu em 16 de dezembro de 1969 em Xiantao (Hubei), filho de professores; o pai ganhava US$ 7 por mês. Desde criança gostava de desmontar e montar rádios, e fez a primeira lâmpada elétrica da aldeia com duas pilhas, uma lâmpada e uma caixa de madeira. Formou-se em ciência da computação na Universidade de Wuhan em 1991.',
+      idea: 'Depois de passar pela Kingsoft e pelo site Joyo.com, vendido à Amazon por US$ 75 milhões em 2004, Lei estava insatisfeito com os celulares das outras fabricantes e achou que podia fazer um produto melhor.',
+      building:
+        'Fundou a Xiaomi em 2010 com seis sócios, entre eles Lin Bin, do Google China, e Zhou Guangping, da Motorola. O primeiro produto foi o sistema MIUI, em agosto de 2010; o Mi 1 saiu em agosto de 2011. Em 2018 a empresa abriu capital em Hong Kong.',
+      sacrifices:
+        'Em dezembro de 2007 deixou a presidência da Kingsoft por “motivos de saúde”, segundo a fonte. A Xiaomi deixou o Brasil em 2016, um ano depois de chegar.',
+      sources: ['leijun', 'xiaomi'],
+    },
+  ],
 }

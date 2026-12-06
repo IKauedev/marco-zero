@@ -38,6 +38,15 @@ export type Series = {
   verified?: string
 }
 
+export type FirstInvention = {
+  year: number
+  title: string
+  outcome: 'certo' | 'errado' | 'misto' // worked, did not work, or mixed result
+  text: string // what it was and why it worked or not, as the source says
+  hit?: { year: number; title: string; text: string } // first one that worked, when it is another
+  sources: string[]
+}
+
 export type Company = {
   slug: string
   name: string
@@ -59,6 +68,7 @@ export type Company = {
   lessons: string[]
   caution?: { title: string; text: string; sources: string[] }[]
   failures?: Failure[] // products or decisions that went wrong
+  first?: FirstInvention // first invention and whether it worked
   series?: Series
   employees?: { n: number; year: number }
   brazil?: { year: number; text: string; sources: string[] }

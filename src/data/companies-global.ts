@@ -1646,4 +1646,182 @@ export const GLOBAL: CompanyBase[] = [
     collections: [],
     sources: ['moderna', 'bancel'],
   },
+  {
+    slug: 'coca-cola',
+    name: 'Coca-Cola',
+    short: 'Cc',
+    sector: 'Bebidas',
+    country: 'Estados Unidos',
+    city: 'Atlanta (Geórgia)',
+    coord: [33.75, -84.39],
+    founded: 1886,
+    ipo: 1919,
+    founders:
+      'John Stith Pemberton (criou a bebida) e Asa Griggs Candler (fundou a Coca-Cola Company, em 1892)',
+    leader: 'Asa Candler construiu a empresa; Robert Woodruff foi presidente de 1923 a 1955',
+    summary:
+      'A bebida criada como tônico de farmácia em Atlanta que virou uma das marcas mais conhecidas do mundo.',
+    intro:
+      'A Coca-Cola foi criada em 1886, em Atlanta, pelo farmacêutico John Pemberton, como bebida sem álcool vendida como remédio. Em 1888 os direitos foram comprados por Asa Candler, cujas estratégias de venda levaram a marca ao domínio do mercado de refrigerantes. O nome vem de dois ingredientes originais: folhas de coca e noz de cola.',
+    milestones: [
+      {
+        year: 1885,
+        text: 'Em Columbus (Geórgia), Pemberton registra o French Wine Coca, tônico para os nervos feito com vinho e coca.',
+        type: 'product',
+        sources: ['cocaHistory'],
+      },
+      {
+        year: 1886,
+        text: 'A lei seca de Atlanta leva Pemberton a criar a Coca-Cola, versão sem álcool do tônico. A primeira venda é em 8 de maio, na Jacob’s Pharmacy, a 5 centavos o copo.',
+        type: 'founding',
+        sources: ['cocaHistory', 'cocacola'],
+      },
+      {
+        year: 1888,
+        text: 'Pemberton morre em 16 de agosto. Asa Candler, farmacêutico de Atlanta, compra os direitos e, em 30 de agosto, passa a ser o único dono.',
+        type: 'turning',
+        sources: ['cocaHistory', 'candler'],
+      },
+      {
+        year: 1892,
+        text: 'Candler abre uma segunda empresa, a Coca-Cola Company,, a atual.',
+        type: 'expansion',
+        sources: ['cocaHistory', 'candler'],
+      },
+      {
+        year: 1894,
+        text: 'A primeira engarrafada da bebida é em Vicksburg (Mississippi), em 12 de março.',
+        type: 'product',
+        sources: ['cocaHistory'],
+      },
+      {
+        year: 1899,
+        text: 'Dois empresários de Chattanooga recebem de Candler o direito de engarrafar a bebida por US$ 1. A cidade abre a primeira empresa engarrafadora. O contrato, sem prazo, travou o preço de 5 centavos até 1959.',
+        type: 'expansion',
+        sources: ['cocaHistory'],
+      },
+      {
+        year: 1919,
+        text: 'Um grupo de investidores liderado por Ernest Woodruff compra a empresa por US$ 25 milhões e a reincorpora em Delaware. A oferta pública de 500 mil ações é a US$ 40 cada.',
+        type: 'ipo',
+        sources: ['cocaHistory'],
+      },
+      {
+        year: 1923,
+        text: 'Robert W. Woodruff, filho de Ernest, é eleito presidente. Ele expande a empresa e leva a Coca-Cola ao resto do mundo, até 1955.',
+        type: 'turning',
+        sources: ['cocaHistory', 'woodruff'],
+      },
+      {
+        year: 1985,
+        text: 'A empresa troca a fórmula pela “New Coke” em 23 de abril. Os testes de sabor favoreciam a nova, mas houve revolta do público; em 10 de julho volta a fórmula antiga como Coca-Cola Classic.',
+        type: 'crisis',
+        sources: ['cocaHistory'],
+      },
+    ],
+    lessons: [
+      'Mudar de produto quando a lei muda: o tônico com vinho virou bebida sem álcool',
+      'Quem fez a marca crescer não foi o inventor: Candler comprou os direitos e a expandiu',
+      'Teste de sabor não mede o apego do público a uma marca',
+    ],
+    failures: [
+      {
+        year: 1985,
+        title: 'New Coke',
+        text: 'Em 23 de abril de 1985 a Coca-Cola mudou a fórmula da bebida. Testes de sabor posteriores mostraram que a maioria preferia a nova ao Coke antigo e à Pepsi, mas a diretoria não esperava a nostalgia do público, e houve forte reação. Em 10 de julho a empresa cedeu e voltou à fórmula antiga com o nome Coca-Cola Classic. A New Coke continuou à venda, foi renomeada Coke II em 1992 e saiu de linha em 2002.',
+        sources: ['cocaHistory'],
+      },
+    ],
+    caution: [
+      {
+        title: 'Disputa sobre os direitos da marca',
+        text: 'Em 1914, Margaret Dozier, coproprietária da primeira Coca-Cola Company, em 1888, afirmou que sua assinatura no documento de venda de 1888 tinha sido falsificada. Análises de outros documentos indicaram que a assinatura de Pemberton também tinha sido provavelmente falsificada, o que algumas versões atribuem ao filho dele, Charley. A fonte relata a controvérsia, sem decisão.',
+        sources: ['cocaHistory'],
+      },
+    ],
+    collections: ['centenarias', 'o-que-deu-errado'],
+    sources: ['cocacola', 'cocaHistory', 'candler', 'woodruff', 'pemberton'],
+  },
+  {
+    slug: 'xiaomi',
+    name: 'Xiaomi',
+    short: 'Mi',
+    sector: 'Eletrônicos',
+    country: 'China',
+    city: 'Pequim',
+    coord: [39.9, 116.4],
+    founded: 2010,
+    ipo: 2018,
+    founders:
+      'Lei Jun, com Lin Bin, Zhou Guangping, Liu De, Li Wanqiang, Huang Jiangji e Hong Feng',
+    leader: 'Lei Jun (fundador, presidente e CEO)',
+    person: 'lei-jun',
+    summary:
+      'A fabricante chinesa de celulares que também vende casa conectada e carros elétricos.',
+    intro:
+      'A Xiaomi foi fundada em 6 de abril de 2010, em Pequim, por Lei Jun e seis sócios. Lei estava insatisfeito com os celulares das outras fabricantes e achou que podia fazer um produto melhor. Em 2025 era a terceira maior vendedora de celulares do mundo, atrás de Apple e Samsung.',
+    milestones: [
+      {
+        year: 2010,
+        text: 'Fundação em 6 de abril, por Lei Jun e seis sócios, entre eles Lin Bin (do Google China) e Zhou Guangping (da Motorola). Em 16 de agosto sai o MIUI, o primeiro sistema da empresa, baseado em Android.',
+        type: 'founding',
+        sources: ['xiaomi', 'leijun'],
+      },
+      {
+        year: 2011,
+        text: 'Em agosto, lançamento do primeiro celular, o Mi 1. Em dezembro, a empresa levanta US$ 90 milhões na série B.',
+        type: 'product',
+        sources: ['xiaomi'],
+      },
+      {
+        year: 2012,
+        text: 'Rodada série C de US$ 216 milhões, com valor de US$ 4 bilhões.',
+        type: 'turning',
+        sources: ['xiaomi'],
+      },
+      {
+        year: 2013,
+        text: 'Contrata Hugo Barra, do Google, para ampliar a empresa fora da China. Vende 18,7 milhões de celulares no ano.',
+        type: 'expansion',
+        sources: ['xiaomi'],
+      },
+      {
+        year: 2014,
+        text: 'Anuncia a expansão para fora da China e levanta US$ 1,1 bilhão, com valor acima de US$ 45 bilhões. Vende mais de 60 milhões de celulares.',
+        type: 'turning',
+        sources: ['xiaomi'],
+      },
+      {
+        year: 2015,
+        text: 'Chega ao Brasil em 30 de junho, com o Redmi 2 fabricado no país, a primeira vez que montou um celular fora da China. Deixou o Brasil no segundo semestre de 2016.',
+        type: 'expansion',
+        sources: ['xiaomi'],
+      },
+      {
+        year: 2017,
+        text: 'No terceiro trimestre, passa a Samsung e vira a maior marca de celulares da Índia, com 9,2 milhões de aparelhos vendidos.',
+        type: 'turning',
+        sources: ['xiaomi'],
+      },
+      {
+        year: 2018,
+        text: 'Abre capital na Bolsa de Hong Kong, em junho, captando US$ 4,72 bilhões.',
+        type: 'ipo',
+        sources: ['xiaomi'],
+      },
+      {
+        year: 2024,
+        text: 'Lança o sedã elétrico SU7 em Pequim, em 28 de março, e obtém a licença para produzir veículos elétricos em julho.',
+        type: 'product',
+        sources: ['xiaomi'],
+      },
+    ],
+    lessons: [
+      'Começar pelo software e pela comunidade antes do aparelho',
+      'Vender perto do custo para ganhar escala',
+      'Mercados fora de casa exigem tempo: a empresa saiu do Brasil em 2016',
+    ],
+    collections: [],
+    sources: ['xiaomi', 'leijun'],
+  },
 ]

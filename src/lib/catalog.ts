@@ -4,6 +4,7 @@ import { PEOPLE as PROFILES } from '../data/people.ts'
 import { TEAM } from '../data/people-team.ts'
 import { EXTRAS } from '../data/extras.ts'
 import { LEADERS } from '../data/leaders.ts'
+import { FIRSTS } from '../data/firsts.ts'
 import { COLLECTIONS } from '../data/collections.ts'
 import { SOURCES } from '../data/sources.ts'
 import type { Company, Leader, Milestone, Person } from '../data/types.ts'
@@ -15,6 +16,7 @@ export const COMPANIES: Company[] = [...GLOBAL, ...BRAZILIAN].map((e) => {
   if (!x) throw new Error(`Missing story and videos for ${e.slug}`)
   return {
     ...e,
+    first: FIRSTS[e.slug],
     story: x.story,
     videos: x.videos,
     sources: [...e.sources, ...(x.sources ?? [])],
@@ -52,6 +54,7 @@ export function usedSources(): string[] {
     e.milestones.forEach((m) => m.sources.forEach((f) => ids.add(f)))
     e.caution?.forEach((a) => a.sources.forEach((f) => ids.add(f)))
     e.failures?.forEach((a) => a.sources.forEach((f) => ids.add(f)))
+    e.first?.sources.forEach((f) => ids.add(f))
     e.series?.sources.forEach((f) => ids.add(f))
     e.brazil?.sources.forEach((f) => ids.add(f))
   }

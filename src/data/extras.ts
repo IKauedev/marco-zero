@@ -674,4 +674,38 @@ export const EXTRAS: Record<string, CompanyExtra> = {
       ),
     ],
   },
+  'coca-cola': {
+    story: [
+      'Em 1885, em Columbus (Geórgia), o ex-coronel John Pemberton, ferido na Guerra Civil e dependente de morfina, registrou o French Wine Coca, um tônico para os nervos com vinho, coca e noz de cola. Em 1886, quando Atlanta e o condado de Fulton aprovaram a lei seca, ele criou uma versão sem álcool: a Coca-Cola, vendida como “a bebida da temperança” e como remédio. A primeira venda foi na Jacob’s Pharmacy, em Atlanta, em 8 de maio de 1886, a 5 centavos o copo.',
+      'Pemberton morreu em 16 de agosto de 1888. Asa Candler, farmacêutico de Atlanta, já tinha comprado parte da fórmula e, em 30 de agosto de 1888, passou a ser o único dono. Candler chegou a vender uma versão sob os nomes “Yum Yum” e “Koke”, que não pegaram. Em 1892 abriu a Coca-Cola Company, a atual, e montou fábricas de xarope pelo país.',
+      'O engarrafamento começou em Vicksburg (Mississippi), em 1894. Em 1899, dois empresários de Chattanooga receberam de Candler o direito de engarrafar a bebida por US$ 1; o contrato, sem prazo, manteve o preço de 5 centavos até 1959. Em 1919, um grupo liderado por Ernest Woodruff comprou a empresa por US$ 25 milhões, e em 1923 seu filho, Robert Woodruff, virou presidente e levou a marca ao resto do mundo. Em 1985, a troca da fórmula pela New Coke provocou revolta, e a fórmula antiga voltou três meses depois.',
+    ],
+    videos: [
+      v(
+        'LiLHJ9NWpDQ',
+        'Memorial Criativo',
+        'COCA-COLA - A História Completa do Refrigerante que Viciou o Mundo',
+      ),
+      v('ssQ3p_kPKho', 'Built On One System', 'The ENTIRE History of Coca-Cola in 25 Minutes'),
+    ],
+  },
+  xiaomi: {
+    story: [
+      'Lei Jun nasceu em 1969 em Xiantao (Hubei), filho de professores, e se formou em ciência da computação na Universidade de Wuhan em 1991. Entrou na Kingsoft em 1992 como engenheiro, virou CEO em 1998 e levou a empresa à Bolsa de Hong Kong em 2007. Fundou o site de varejo Joyo.com, vendido à Amazon por US$ 75 milhões em 2004.',
+      'A Xiaomi foi fundada em 6 de abril de 2010, com seis sócios. Lei estava insatisfeito com os celulares de outras marcas e achou que podia fazer um melhor. O primeiro produto foi o MIUI, versão personalizada do Android, em agosto de 2010; o primeiro celular, o Mi 1, saiu em agosto de 2011.',
+      'A empresa cresceu rápido: em 2014 vendeu mais de 60 milhões de celulares e foi avaliada em mais de US$ 45 bilhões. Chegou ao Brasil em 2015, com o Redmi 2 fabricado no país, mas saiu em 2016. Em 2017 passou a Samsung na Índia. Abriu capital em Hong Kong em 2018 e, em 2024, lançou o carro elétrico SU7.',
+    ],
+    videos: [
+      v(
+        '2YyhBiNiybQ',
+        'Histórias de Negócios de Sucesso',
+        'O Steve Jobs da China: A Revolução da Xiaomi',
+      ),
+      v(
+        '7luXttb2bvY',
+        'NextGen ID',
+        'The Success Story of Xiaomi: Once Derided, Now a Global Smartphone Giant',
+      ),
+    ],
+  },
 }
