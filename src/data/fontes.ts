@@ -1,4 +1,5 @@
 import type { Fonte } from './types.ts'
+import { FONTES_EXTRA } from './fontes-extra.ts'
 
 const w = (t: string, p: string): Fonte => ({
   titulo: `${t} (Wikipédia)`,
@@ -11,6 +12,7 @@ const wp = (t: string, p: string): Fonte => ({
 })
 
 export const FONTES: Record<string, Fonte> = {
+  ...FONTES_EXTRA,
   spacex: w('SpaceX', 'SpaceX'),
   starlink: w('Starlink', 'Starlink'),
   musk: w('Elon Musk', 'Elon_Musk'),
@@ -55,7 +57,7 @@ export const FONTES: Record<string, Fonte> = {
   natura: w('Natura &Co', 'Natura_%26_Co'),
   ifood: w('iFood', 'IFood'),
   picpay: w('PicPay', 'PicPay'),
-  stone: wp('Stone Pagamentos', 'Stone_Pagamentos'),
+  stone: wp('Stone (fintech)', 'Stone_(fintech)'),
   quintoandar: wp('QuintoAndar', 'QuintoAndar'),
   n99: wp('99 (aplicativo)', '99_(aplicativo)'),
   vale: w('Vale S.A.', 'Vale_S.A.'),

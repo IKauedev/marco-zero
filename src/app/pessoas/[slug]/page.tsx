@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { PESSOAS } from '@/data/pessoas'
+import { PESSOAS } from '@/lib/dados'
 import { empresaPorSlug, pessoaPorSlug } from '@/lib/dados'
 import { fonte } from '@/data/fontes'
 import { LogoEmpresa } from '@/components/CompanyLogo'
@@ -25,6 +25,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   if (!p) notFound()
   const e = empresaPorSlug(p.empresa)!
   const blocos: [string, string | undefined][] = [
+    ['Como ajudou a empresa', p.contribuicao],
     ['Formação', p.formacao],
     ['O começo', p.comeco],
     ['O primeiro tropeço', p.fracasso],
@@ -39,7 +40,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           </p>
           <p className="tag">{p.papel}</p>
           <h1 className="d">{p.nome}</h1>
-          <p>Nasceu em {p.nasc}.</p>
+          {p.nasc && <p>Nasceu em {p.nasc}.</p>}
           <p style={{ marginTop: 22 }}>
             <Link
               href={`/empresas/${e.slug}/`}

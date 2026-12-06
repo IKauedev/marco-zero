@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { EMPRESAS, anosAteBolsa, todosMarcos, fontesUsadas } from '@/lib/dados'
-import { PESSOAS } from '@/data/pessoas'
+import { PESSOAS } from '@/lib/dados'
 import { COLECOES } from '@/data/colecoes'
 import { CardEmpresa } from '@/components/Cards'
 import { BarrasH } from '@/components/Chart'

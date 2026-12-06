@@ -1,6 +1,6 @@
-import type { Empresa } from './types.ts'
+import type { EmpresaBase } from './types.ts'
 
-export const BRASILEIRAS: Empresa[] = [
+export const BRASILEIRAS: EmpresaBase[] = [
   {
     slug: 'nubank',
     nome: 'Nubank',
@@ -317,20 +317,33 @@ export const BRASILEIRAS: Empresa[] = [
     curto: 'iF',
     setor: 'Entrega de comida',
     pais: 'Brasil',
-    cidade: 'Campinas (SP)',
-    coord: [-22.91, -47.06],
+    cidade: 'São Paulo',
+    coord: [-23.55, -46.63],
     fundacao: 2011,
-    fundadores: 'Equipe fundadora (veja a fonte)',
-    lider: 'Equipe executiva',
+    fundadores: 'Patrick Sigrist, Eduardo Baer, Guilherme Bonifácio e Felipe Fioravante',
+    lider: 'Patrick Sigrist e equipe',
     resumo: 'O aplicativo que levou o delivery para o celular de milhões de brasileiros.',
     intro:
-      'O iFood nasceu em 2011, em Campinas, como aplicativo de pedidos de comida. Está entre os unicórnios brasileiros.',
+      'O iFood foi fundado em 2011 por Patrick Sigrist, Eduardo Baer, Guilherme Bonifácio e Felipe Fioravante, como aplicativo de pedidos de comida. Está entre os unicórnios brasileiros.',
     marcos: [
       {
         ano: 2011,
-        texto: 'Fundação da empresa, em Campinas (SP).',
+        texto:
+          'Fundação da empresa por Patrick Sigrist, Eduardo Baer, Guilherme Bonifácio e Felipe Fioravante.',
         tipo: 'fundacao',
-        fontes: ['ifood'],
+        fontes: ['ifood', 'ifoodpt'],
+      },
+      {
+        ano: 2014,
+        texto: 'A Movile passa a ser dona majoritária.',
+        tipo: 'virada',
+        fontes: ['ifoodpt'],
+      },
+      {
+        ano: 2018,
+        texto: 'Aporte anunciado de US$ 500 milhões; a empresa vira unicórnio.',
+        tipo: 'expansao',
+        fontes: ['ifoodpt'],
       },
     ],
     licoes: [
@@ -347,20 +360,27 @@ export const BRASILEIRAS: Empresa[] = [
     curto: 'Pp',
     setor: 'Finanças',
     pais: 'Brasil',
-    cidade: 'Vila Velha (ES)',
-    coord: [-20.33, -40.29],
+    cidade: 'Vitória (ES)',
+    coord: [-20.32, -40.34],
+    bolsa: 2026,
     fundacao: 2012,
     fundadores: 'Equipe fundadora (veja a fonte)',
     lider: 'Equipe executiva',
     resumo: 'Uma carteira digital capixaba que virou banco para milhões de clientes.',
     intro:
-      'O PicPay foi criado em 2012, em Vila Velha (ES), como aplicativo de pagamentos. Está entre os unicórnios brasileiros.',
+      'O PicPay foi criado em 2012, em Vitória (ES), como aplicativo de pagamentos. Está entre os unicórnios brasileiros.',
     marcos: [
       {
         ano: 2012,
-        texto: 'Criação da empresa, em Vila Velha (ES).',
+        texto: 'Criação da empresa, em Vitória (ES).',
         tipo: 'fundacao',
-        fontes: ['picpay'],
+        fontes: ['picpay', 'picpaypt'],
+      },
+      {
+        ano: 2026,
+        texto: 'Oferta inicial de ações na Nasdaq (PICS), que captou US$ 435 milhões.',
+        tipo: 'bolsa',
+        fontes: ['picpaypt'],
       },
     ],
     licoes: [
@@ -417,15 +437,15 @@ export const BRASILEIRAS: Empresa[] = [
     pais: 'Brasil',
     cidade: 'São Paulo',
     coord: [-23.55, -46.63],
-    fundacao: 2012,
+    fundacao: 2013,
     fundadores: 'Gabriel Braga e André Penha',
     lider: 'Gabriel Braga',
     resumo: 'O aluguel de imóveis sem fiador e sem papelada.',
     intro:
-      'O QuintoAndar foi fundado em 2012 por Gabriel Braga e André Penha, em São Paulo, para simplificar o aluguel de imóveis.',
+      'O QuintoAndar foi fundado em 2013 por Gabriel Braga e André Penha, em São Paulo, para simplificar o aluguel de imóveis.',
     marcos: [
       {
-        ano: 2012,
+        ano: 2013,
         texto: 'Fundação da empresa em São Paulo.',
         tipo: 'fundacao',
         fontes: ['quintoandar'],
@@ -491,7 +511,7 @@ export const BRASILEIRAS: Empresa[] = [
     lider: 'Estatal até 1997; depois, administração privada',
     resumo: 'De estatal de minério de ferro a uma das maiores mineradoras do mundo.',
     intro:
-      'A Companhia Vale do Rio Doce foi criada pelo governo em 1942 e privatizada em 1997. Desde 2007 usa o nome Vale.',
+      'A Companhia Vale do Rio Doce foi criada pelo governo em 1942 e privatizada em 1997. Desde 2009 usa o nome Vale.',
     marcos: [
       {
         ano: 1942,
@@ -500,7 +520,7 @@ export const BRASILEIRAS: Empresa[] = [
         fontes: ['vale'],
       },
       { ano: 1997, texto: 'Privatização, em maio.', tipo: 'virada', fontes: ['vale'] },
-      { ano: 2007, texto: 'A empresa adota o nome Vale.', tipo: 'virada', fontes: ['vale'] },
+      { ano: 2009, texto: 'A empresa adota o nome Vale.', tipo: 'virada', fontes: ['vale'] },
       {
         ano: 2019,
         texto: 'Rompimento da barragem de Brumadinho (MG), em 25 de janeiro, com 270 mortes.',

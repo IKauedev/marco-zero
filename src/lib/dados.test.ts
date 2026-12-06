@@ -11,7 +11,7 @@ import {
   empresasDaColecao,
 } from './dados.ts'
 import { FONTES } from '../data/fontes.ts'
-import { PESSOAS } from '../data/pessoas.ts'
+import { PESSOAS } from './dados.ts'
 import { COLECOES } from '../data/colecoes.ts'
 import { existsSync, readFileSync } from 'node:fs'
 const CREDITOS: Record<string, { pagina: string; ext?: string }> = JSON.parse(
@@ -123,4 +123,14 @@ test('quiz é determinístico, tem 4 opções e a correta está entre elas', () 
     assert.ok(q.opcoes.length >= 3 && q.opcoes[q.correta], q.texto)
     assert.ok(FONTES[q.fonte], q.fonte)
   }
+})
+
+test('toda empresa tem história, vídeos válidos e ids de pessoas únicos', () => {
+  for (const e of EMPRESAS) {
+    assert.ok(e.historia.length >= 2, `${e.slug}: história curta`)
+    assert.ok(e.videos.length >= 1, `${e.slug}: sem vídeos`)
+    for (const v of e.videos) assert.match(v.id, /^[\w-]{11}$/, `${e.slug}: id de vídeo`)
+  }
+  const slugs = PESSOAS.map((p) => p.slug)
+  assert.equal(new Set(slugs).size, slugs.length)
 })

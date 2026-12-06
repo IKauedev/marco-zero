@@ -21,3 +21,8 @@ node scripts/check-links.mjs   # confere os links de fontes
 ## Qualidade dos dados
 
 Os textos foram escritos a partir de fontes públicas (Wikipédia e páginas de relações com investidores). Os números dos gráficos e de funcionários foram digitados à mão e arredondados: **confira no relatório oficial antes de divulgar**. Os logos vêm do Wikimedia Commons (arquivos e licenças em `src/data/logos-creditos.json`; `node scripts/fetch-logos.mjs` baixa de novo) e, no caso da Vale, do site oficial da empresa. São marcas registradas dos donos.
+
+## Histórias, equipe e vídeos
+
+Cada empresa traz a história em texto (`src/data/extras.ts`), as pessoas que ajudaram a construí-la
+(`src/data/pessoas-equipe.ts`) e vídeos do YouTube checados pelo oEmbed, carregados só após o clique.

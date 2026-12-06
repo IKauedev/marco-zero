@@ -1,6 +1,6 @@
-import type { Empresa } from './types.ts'
+import type { EmpresaBase } from './types.ts'
 
-export const GLOBAIS: Empresa[] = [
+export const GLOBAIS: EmpresaBase[] = [
   {
     slug: 'spacex',
     nome: 'SpaceX / Starlink',
@@ -293,7 +293,7 @@ export const GLOBAIS: Empresa[] = [
     fundacao: 1976,
     bolsa: 1980,
     fundadores: 'Steve Jobs, Steve Wozniak e Ronald Wayne',
-    lider: 'Steve Jobs; Tim Cook (CEO desde 2011)',
+    lider: 'Steve Jobs; Tim Cook (CEO de 2011 a 2026); John Ternus (CEO atual)',
     pessoa: 'steve-jobs',
     origemLocal: 'Garagem da casa da família de Jobs (Los Altos)',
     resumo: 'Uma garagem, uma demissão, um retorno e o iPhone.',
@@ -648,7 +648,7 @@ export const GLOBAIS: Empresa[] = [
     bolsa: 2018,
     bolsaNota: 'Listagem direta na Bolsa de Nova York, sem emissão de ações novas.',
     fundadores: 'Daniel Ek e Martin Lorentzon',
-    lider: 'Daniel Ek',
+    lider: 'Daniel Ek (presidente executivo); Alex Norström e Gustav Söderström (co-CEOs)',
     pessoa: 'daniel-ek',
     resumo: 'A resposta sueca à pirataria de música.',
     intro:

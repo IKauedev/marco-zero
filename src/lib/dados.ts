@@ -1,11 +1,24 @@
 import { GLOBAIS } from '../data/empresas-global.ts'
 import { BRASILEIRAS } from '../data/empresas-brasil.ts'
-import { PESSOAS } from '../data/pessoas.ts'
+import { PESSOAS as PESSOAS_PERFIL } from '../data/pessoas.ts'
+import { EQUIPE } from '../data/pessoas-equipe.ts'
+import { EXTRAS } from '../data/extras.ts'
 import { COLECOES } from '../data/colecoes.ts'
 import { FONTES } from '../data/fontes.ts'
 import type { Empresa, Marco, Pessoa } from '../data/types.ts'
 
-export const EMPRESAS: Empresa[] = [...GLOBAIS, ...BRASILEIRAS]
+export const PESSOAS: Pessoa[] = [...PESSOAS_PERFIL, ...EQUIPE]
+
+export const EMPRESAS: Empresa[] = [...GLOBAIS, ...BRASILEIRAS].map((e) => {
+  const x = EXTRAS[e.slug]
+  if (!x) throw new Error(`Falta história e vídeos para ${e.slug}`)
+  return {
+    ...e,
+    historia: x.historia,
+    videos: x.videos,
+    fontes: [...e.fontes, ...(x.fontes ?? [])],
+  }
+})
 
 export const empresaPorSlug = (slug: string) => EMPRESAS.find((e) => e.slug === slug)
 export const pessoaPorSlug = (slug: string) => PESSOAS.find((p) => p.slug === slug)

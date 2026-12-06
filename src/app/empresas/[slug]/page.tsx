@@ -1,10 +1,18 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { EMPRESAS, anosAteBolsa, empresaPorSlug, formatarNumero, pessoaPorSlug } from '@/lib/dados'
+import {
+  EMPRESAS,
+  anosAteBolsa,
+  empresaPorSlug,
+  formatarNumero,
+  pessoaPorSlug,
+  pessoasDaEmpresa,
+} from '@/lib/dados'
 import { COLECOES } from '@/data/colecoes'
 import { TIPOS } from '@/data/types'
 import { LogoEmpresa } from '@/components/CompanyLogo'
+import { VideoEmbed } from '@/components/VideoEmbed'
 import { GraficoSerie } from '@/components/Chart'
 import { ChipsFontes, Fontes } from '@/components/SourceLinks'
 
@@ -30,6 +38,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const ant = EMPRESAS[(i - 1 + EMPRESAS.length) % EMPRESAS.length]
   const prox = EMPRESAS[(i + 1) % EMPRESAS.length]
   const p = e.pessoa ? pessoaPorSlug(e.pessoa) : undefined
+  const equipe = pessoasDaEmpresa(e.slug).filter((m) => m.slug !== e.pessoa)
   const anos = anosAteBolsa(e)
   const cols = COLECOES.filter((c) => e.colecoes.includes(c.slug))
   return (
@@ -101,6 +110,16 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       </div>
 
       <section className="sec" style={{ paddingTop: 30 }}>
+        <div className="wrap box">
+          <h2 className="d">A história da empresa</h2>
+          {e.historia.map((t) => (
+            <p key={t} style={{ marginTop: 12 }}>
+              {t}
+            </p>
+          ))}
+        </div>
+      </section>
+      <section className="sec" style={{ paddingTop: 0 }}>
         <div className="wrap two">
           <div className="box">
             <h2 className="d">Linha do tempo</h2>
@@ -130,13 +149,28 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
               <div className="box">
                 <h2 className="d">Quem liderou</h2>
                 <p>
-                  <strong>{p.nome}</strong>, {p.papel}. Nasceu em {p.nasc}.
+                  <strong>{p.nome}</strong>, {p.papel}.{p.nasc ? ` Nasceu em ${p.nasc}.` : ''}
                 </p>
                 <p style={{ marginTop: 16 }}>
                   <Link className="pill" href={`/pessoas/${p.slug}/`}>
                     Ver o perfil completo →
                   </Link>
                 </p>
+              </div>
+            )}
+            {equipe.length > 0 && (
+              <div className="box">
+                <h2 className="d">Quem ajudou a construir</h2>
+                <ul style={{ display: 'grid', gap: 10, listStyle: 'none', padding: 0 }}>
+                  {equipe.map((m) => (
+                    <li key={m.slug}>
+                      <Link href={`/pessoas/${m.slug}/`}>
+                        <strong>{m.nome}</strong>
+                      </Link>
+                      , {m.papel}. {m.contribuicao}
+                    </li>
+                  ))}
+                </ul>
               </div>
             )}
             <div className="box">
@@ -148,6 +182,20 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="sec">
+        <div className="wrap">
+          <h2 className="d">Vídeos relacionados</h2>
+          <div className="grid">
+            {e.videos.map((v) => (
+              <VideoEmbed key={v.id} video={v} />
+            ))}
+          </div>
+          <p className="note">
+            Vídeos de terceiros, hospedados no YouTube; só carregam depois do clique.
+          </p>
         </div>
       </section>
 

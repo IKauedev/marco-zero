@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { PESSOAS } from '@/data/pessoas'
+import { PESSOAS } from '@/lib/dados'
 import { empresaPorSlug } from '@/lib/dados'
 import { LogoEmpresa } from '@/components/CompanyLogo'
 
@@ -38,7 +38,7 @@ export default function Page() {
                   {p.nome}
                 </h3>
                 <div className="who">{p.papel}</div>
-                <p>Nasceu em {p.nasc}.</p>
+                <p>{p.nasc ? `Nasceu em ${p.nasc}.` : p.contribuicao}</p>
                 <div className="more">
                   <span>Ver perfil</span>
                   <span aria-hidden="true">→</span>

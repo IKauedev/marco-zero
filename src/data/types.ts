@@ -11,6 +11,8 @@ export const TIPOS: Record<TipoMarco, string> = {
   crise: 'Crise',
 }
 
+export type Video = { id: string; titulo: string; canal: string }
+
 export type Marco = { ano: number; texto: string; tipo: TipoMarco; fontes: string[] }
 
 export type Serie = {
@@ -19,6 +21,7 @@ export type Serie = {
   nota?: string
   dados: [number, number][]
   fontes: string[]
+  verificado?: string
 }
 
 export type Empresa = {
@@ -46,14 +49,19 @@ export type Empresa = {
   brasil?: { ano: number; texto: string; fontes: string[] }
   colecoes: string[]
   fontes: string[]
+  historia: string[]
+  videos: Video[]
 }
+
+export type EmpresaBase = Omit<Empresa, 'historia' | 'videos'>
 
 export type Pessoa = {
   slug: string
   nome: string
   empresa: string
   papel: string
-  nasc: string
+  nasc?: string
+  contribuicao?: string
   formacao?: string
   comeco?: string
   fracasso?: string
