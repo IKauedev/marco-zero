@@ -8,6 +8,7 @@ import {
   formatNumber,
   personBySlug,
   peopleOfCompany,
+  leadersOf,
 } from '@/lib/catalog'
 import { COLLECTIONS } from '@/data/collections'
 import { MILESTONE_LABELS } from '@/data/types'
@@ -40,6 +41,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const next = COMPANIES[(i + 1) % COMPANIES.length]
   const p = e.person ? personBySlug(e.person) : undefined
   const team = peopleOfCompany(e.slug).filter((m) => m.slug !== e.person)
+  const leaders = leadersOf(e.slug)
   const years = yearsToIpo(e)
   const cols = COLLECTIONS.filter((c) => e.collections.includes(c.slug))
   return (
@@ -191,6 +193,50 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           </div>
         </div>
       </section>
+
+      {leaders.length > 0 && (
+        <section className="sec light">
+          <div className="wrap">
+            <h2 className="d">
+              Quem liderou: <em>vida, ideia e sacrifícios</em>
+            </h2>
+            <div className="leaders">
+              {leaders.map((l) => (
+                <article className="box leader" key={l.name}>
+                  <header>
+                    <h3 className="d">
+                      {l.person ? <Link href={`/pessoas/${l.person}/`}>{l.name}</Link> : l.name}
+                    </h3>
+                    <p className="tag">{l.role}</p>
+                  </header>
+                  {(
+                    [
+                      ['A história de vida', l.life],
+                      ['Como veio a ideia', l.idea],
+                      ['Como foi construída', l.building],
+                      ['Desafios e sacrifícios', l.sacrifices],
+                    ] as [string, string | undefined][]
+                  ).map(([title, text]) =>
+                    text ? (
+                      <div key={title}>
+                        <h4>{title}</h4>
+                        <p>{text}</p>
+                      </div>
+                    ) : null,
+                  )}
+                  <p className="leader-src">
+                    Fonte: <SourceList ids={l.sources} />
+                  </p>
+                </article>
+              ))}
+            </div>
+            <p className="note">
+              Cada trecho vem da fonte citada. Quando a fonte não cobre uma etapa, ela fica de fora
+              em vez de ser preenchida com suposição.
+            </p>
+          </div>
+        </section>
+      )}
 
       <section className="sec">
         <div className="wrap">

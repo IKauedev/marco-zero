@@ -8,6 +8,7 @@ import {
   allMilestones,
   usedSources,
   personBySlug,
+  leadersOf,
   PEOPLE,
   companiesOfCollection,
 } from './catalog.ts'
@@ -150,5 +151,18 @@ test('every person photo is free-licensed, credited and present on disk', () => 
     assert.ok(existsSync(`public/photos/${slug}.${photo.ext}`), `missing file: ${slug}`)
     assert.match(photo.license, /^(CC BY|CC0|Public domain|PD)/i, slug)
     assert.ok(photo.author && photo.page.startsWith('https://commons.wikimedia.org/'), slug)
+  }
+})
+
+test('every company tells the life story of its leaders, with valid sources and profiles', () => {
+  for (const e of COMPANIES) {
+    const leaders = leadersOf(e.slug)
+    assert.ok(leaders.length >= 1, `${e.slug}: no leaders`)
+    for (const l of leaders) {
+      assert.ok(l.life.length > 40, `${e.slug}/${l.name}: life too short`)
+      assert.ok(l.sources.length > 0, `${e.slug}/${l.name}: no source`)
+      for (const id of l.sources) assert.ok(SOURCES[id], `${l.name}: missing source ${id}`)
+      if (l.person) assert.ok(personBySlug(l.person), `${l.name} -> ${l.person}`)
+    }
   }
 })

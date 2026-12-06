@@ -50,6 +50,10 @@ export const EXTRA_SOURCES: Record<string, Source> = {
   newton: w('Apple Newton', 'Apple_Newton'),
   zune: w('Zune', 'Zune'),
   // People (English Wikipedia)
+  vogels: w('Werner Vogels', 'Werner_Vogels'),
+  zuckerberg: w('Mark Zuckerberg', 'Mark_Zuckerberg'),
+  batista: wp('Eliezer Batista', 'Eliezer_Batista'),
+  mattar: wp('Salim Mattar', 'Salim_Mattar'),
   shotwell: w('Gwynne Shotwell', 'Gwynne_Shotwell'),
   eberhard: w('Martin Eberhard', 'Martin_Eberhard'),
   tarpenning: w('Marc Tarpenning', 'Marc_Tarpenning'),

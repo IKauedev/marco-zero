@@ -17,6 +17,18 @@ export type Milestone = { year: number; text: string; type: MilestoneType; sourc
 
 export type Failure = { year: number; title: string; text: string; sources: string[] }
 
+// Life story of a CEO, CTO or technical co-founder: who they are, the idea, how it was built, the cost
+export type Leader = {
+  name: string
+  role: string
+  person?: string // profile slug, when the person has a page
+  life: string
+  idea?: string
+  building?: string
+  sacrifices?: string
+  sources: string[]
+}
+
 export type Series = {
   label: string
   unit: string

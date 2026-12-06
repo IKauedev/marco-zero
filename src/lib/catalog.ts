@@ -3,9 +3,10 @@ import { BRAZILIAN } from '../data/companies-brazil.ts'
 import { PEOPLE as PROFILES } from '../data/people.ts'
 import { TEAM } from '../data/people-team.ts'
 import { EXTRAS } from '../data/extras.ts'
+import { LEADERS } from '../data/leaders.ts'
 import { COLLECTIONS } from '../data/collections.ts'
 import { SOURCES } from '../data/sources.ts'
-import type { Company, Milestone, Person } from '../data/types.ts'
+import type { Company, Leader, Milestone, Person } from '../data/types.ts'
 
 export const PEOPLE: Person[] = [...PROFILES, ...TEAM]
 
@@ -20,6 +21,7 @@ export const COMPANIES: Company[] = [...GLOBAL, ...BRAZILIAN].map((e) => {
   }
 })
 
+export const leadersOf = (slug: string): Leader[] => LEADERS[slug] ?? []
 export const companyBySlug = (slug: string) => COMPANIES.find((e) => e.slug === slug)
 export const personBySlug = (slug: string) => PEOPLE.find((p) => p.slug === slug)
 export const peopleOfCompany = (slug: string): Person[] => PEOPLE.filter((p) => p.company === slug)
@@ -53,6 +55,7 @@ export function usedSources(): string[] {
     e.series?.sources.forEach((f) => ids.add(f))
     e.brazil?.sources.forEach((f) => ids.add(f))
   }
+  for (const l of Object.values(LEADERS).flat()) l.sources.forEach((f) => ids.add(f))
   for (const p of PEOPLE) {
     p.sources.forEach((f) => ids.add(f))
     p.quotes?.forEach((f) => ids.add(f.getSource))
